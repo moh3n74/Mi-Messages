@@ -46,7 +46,21 @@
 
 ## حمایت مالی
 
-اگر این اپ به کارتان آمد، می‌توانید از توسعه آن حمایت کنید. (آدرس کیف پول به‌زودی اضافه می‌شود.)
+اگر این اپ به کارتان آمد، می‌توانید از توسعه آن حمایت کنید:
+
+**Gram (شبکه TON):**
+
+```
+UQBYE02U0KF3KNbu17oltrV4LnUt6yq4H4k1UJP6W8VH3TDo
+```
+
+**Tron (TRX یا USDT روی شبکه TRC20):**
+
+```
+TYzxayq1kgNXs3v9tBUd9oHAtX2eAyFCVH
+```
+
+قبل از ارسال، شبکه را دوباره بررسی کنید.
 
 ## مجوز
 
@@ -61,6 +75,8 @@ MIT — آزاد برای استفاده، تغییر و انتشار.
 A free, open-source SMS/MMS app for Android that looks and works like Xiaomi Messages (HyperOS / MIUI). Free, no ads, no tracking. Pure Java, Android framework APIs only.
 
 **Download:** [MiMessages-1.0.apk](apk/MiMessages-1.0.apk) or see [Releases](https://github.com/moh3n74/Mi-Messages/releases). On first launch, set it as the default SMS app (required by Android 10+ to send and read SMS).
+
+**Donate:** Gram (TON) `UQBYE02U0KF3KNbu17oltrV4LnUt6yq4H4k1UJP6W8VH3TDo` · Tron (TRX / USDT-TRC20) `TYzxayq1kgNXs3v9tBUd9oHAtX2eAyFCVH`
 
 An open-source (MIT) SMS/MMS app for Android that closely follows the look and features of Xiaomi Messages (HyperOS / MIUI 14), within what plain SMS/MMS allows.
 It is not affiliated with Xiaomi.
