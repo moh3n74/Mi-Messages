@@ -1,8 +1,5 @@
 name: Upload release assets
 on:
-  push:
-    branches: [main]
-    paths: ['apk/**', '.github/workflows/release-assets.yml']
   release:
     types: [published]
   workflow_dispatch:
@@ -13,9 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Attach APK and checksum to the latest release
+      - name: Attach this version's APK and checksum to the release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG=$(gh release view --json tagName -q .tagName)
-          gh release upload "$TAG" apk/*.apk apk/*.sha256 --clobber
+          V=${TAG#v}
+          gh release upload "$TAG" apk/*-$V.apk apk/*-$V.apk.sha256 --clobber

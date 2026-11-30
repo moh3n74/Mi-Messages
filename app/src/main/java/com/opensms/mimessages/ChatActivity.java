@@ -1581,14 +1581,24 @@ public class ChatActivity extends Activity {
             if (showChip) chip.setText(getString(R.string.copy_code, m.code));
 
             // status / time line under the last bubble of a run (Xiaomi style)
-            StringBuilder st = new StringBuilder();
+            SpannableStringBuilder st = new SpannableStringBuilder();
             int stColor = Ui.secondary(c);
+            status.setContentDescription(null);
             if (!contNext) st.append(Util.time(m.date));
             if (m.out) {
                 String s = null;
                 if (failed) { s = getString(R.string.not_delivered); stColor = Ui.red(c); }
                 else if (m.status == Repo.ST_SENDING) s = getString(R.string.sending);
-                else if (m.key.equals(lastOutKey)) s = getString(m.status == Repo.ST_DELIVERED ? R.string.delivered : R.string.sent);
+                else if (m.status == Repo.ST_DELIVERED) {
+                    // delivered: a double tick on every delivered message, not only the last one
+                    if (st.length() > 0) st.append("  ");
+                    int a = st.length();
+                    st.append("\u2713\u2713");
+                    st.setSpan(new android.text.style.ForegroundColorSpan(Ui.green(c)), a, st.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    st.setSpan(new StyleSpan(android.graphics.Typeface.BOLD), a, st.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    status.setContentDescription(getString(R.string.delivered));
+                }
+                else if (m.key.equals(lastOutKey)) s = getString(R.string.sent);
                 if (s != null) { if (st.length() > 0) st.append("  "); st.append(s); }
             }
             if (sims.size() >= 2 && !contNext && m.subId >= 0) {
@@ -1600,7 +1610,7 @@ public class ChatActivity extends Activity {
                 for (Repo.Reaction r : m.reactions) st.append(' ').append(r.emoji);
             }
             status.setVisibility(st.length() > 0 ? VISIBLE : GONE);
-            status.setText(st.toString());
+            status.setText(st);
             status.setTextColor(stColor);
         }
 
