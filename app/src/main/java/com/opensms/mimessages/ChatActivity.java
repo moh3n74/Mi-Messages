@@ -1257,13 +1257,7 @@ public class ChatActivity extends Activity {
     }
 
     private void selectTextDialog(Repo.Msg m) {
-        TextView t = Ui.text(this, 16 * fs, Ui.label(this), false);
-        t.setText(m.body);
-        t.setTextIsSelectable(true);
-        t.setPadding(Ui.dp(this, 24), Ui.dp(this, 4), Ui.dp(this, 24), Ui.dp(this, 8));
-        new Sheet(this, getString(R.string.select_text)).view(t)
-                .button(getString(R.string.copy_all), false, false, () -> copyText(m.body))
-                .button(getString(R.string.done), true, false, null).show();
+        startActivity(new Intent(this, SelectTextActivity.class).putExtra("text", m.body));
     }
 
     private void detailsDialog(Repo.Msg m) {
@@ -1302,11 +1296,11 @@ public class ChatActivity extends Activity {
         Sheet s = new Sheet(this, null);
         if (m.code != null) s.item(getString(R.string.copy_code, m.code), Icon.COPY, false, () -> copyCode(m));
         if (!m.body.isEmpty()) s.item(getString(R.string.copy), Icon.COPY, false, () -> copyText(m.body));
+        if (!m.body.isEmpty()) s.item(getString(R.string.copy_part), Icon.TEXT_SELECT, false, () -> selectTextDialog(m));
         s.item(getString(R.string.forward), Icon.FORWARD, false, () -> forward(m.body, m));
         List<Repo.Msg> one = new ArrayList<>();
         one.add(m);
         s.item(getString(m.fav ? R.string.unfavorite : R.string.favorite), m.fav ? Icon.STAR_FILLED : Icon.STAR, false, () -> setFavorite(one, !m.fav));
-        if (!m.body.isEmpty()) s.item(getString(R.string.select_text), Icon.TEXT_SELECT, false, () -> selectTextDialog(m));
         if (m.out && (m.status == Repo.ST_FAILED || m.status == Repo.ST_DELIVERY_FAILED))
             s.item(getString(R.string.resend), Icon.SEND, false, () -> resend(m));
         s.item(getString(R.string.details), Icon.INFO, false, () -> detailsDialog(m));

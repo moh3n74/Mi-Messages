@@ -268,4 +268,8 @@
         <item>Please call me when you can.</item>
         <item>I\'m in a meeting.</item>
     </string-array>
+    <string name="select_all">Select all</string>
+    <string name="copy_selected">Copy selection</string>
+    <string name="copy_part">Copy part of text</string>
+    <string name="select_text_hint">Touch and hold a word, then drag the handles to choose the part you want.</string>
 </resources>

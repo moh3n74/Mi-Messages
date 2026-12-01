@@ -268,4 +268,8 @@
         <item>لطفاً هر وقت تونستی تماس بگیر.</item>
         <item>در جلسه هستم.</item>
     </string-array>
+    <string name="select_all">انتخاب همه</string>
+    <string name="copy_selected">کپی بخش انتخاب‌شده</string>
+    <string name="copy_part">کپی بخشی از متن</string>
+    <string name="select_text_hint">روی یک کلمه انگشت را نگه دارید و دسته‌ها را بکشید تا بخش دلخواه انتخاب شود.</string>
 </resources>

@@ -8,20 +8,20 @@
 
 ## دانلود
 
-آخرین نسخه (APK): [MiMessages-1.1.apk](apk/MiMessages-1.1.apk) — یا از بخش [Releases](https://github.com/moh3n74/Mi-Messages/releases).
+آخرین نسخه (APK): [MiMessages-1.2.apk](apk/MiMessages-1.2.apk) — یا از بخش [Releases](https://github.com/moh3n74/Mi-Messages/releases).
 
 ### بررسی صحت فایل (SHA-256)
 
-- هش فایل `MiMessages-1.1.apk`:
+- هش فایل `MiMessages-1.2.apk`:
 ```
-ec9d5832d3d7ab83b0c9e921ed172cdf135826a3fff2dab0088816281a2ffece
+12a1b05ae759c21d65123f0cf4c3b11615e4c1f580c463d04960174fc194243d
 ```
 - اثرانگشت گواهی امضا (Signing certificate SHA-256):
 ```
 082d6ffb6fbd0ba7b7d70d3fb0416ce82b5e0d966e523f04201002fc3902c7d1
 ```
 
-بررسی در کامپیوتر: `sha256sum MiMessages-1.1.apk` (ویندوز: `certutil -hashfile MiMessages-1.1.apk SHA256`)
+بررسی در کامپیوتر: `sha256sum MiMessages-1.2.apk` (ویندوز: `certutil -hashfile MiMessages-1.2.apk SHA256`)
 
 ## نصب
 
@@ -87,9 +87,9 @@ MIT — آزاد برای استفاده، تغییر و انتشار.
 
 A free, open-source SMS/MMS app for Android that looks and works like Xiaomi Messages (HyperOS / MIUI). Free, no ads, no tracking. Pure Java, Android framework APIs only.
 
-**Download:** [MiMessages-1.1.apk](apk/MiMessages-1.1.apk) or see [Releases](https://github.com/moh3n74/Mi-Messages/releases). On first launch, set it as the default SMS app (required by Android 10+ to send and read SMS).
+**Download:** [MiMessages-1.2.apk](apk/MiMessages-1.2.apk) or see [Releases](https://github.com/moh3n74/Mi-Messages/releases). On first launch, set it as the default SMS app (required by Android 10+ to send and read SMS).
 
-**SHA-256 of `MiMessages-1.1.apk`:** `ec9d5832d3d7ab83b0c9e921ed172cdf135826a3fff2dab0088816281a2ffece`  
+**SHA-256 of `MiMessages-1.2.apk`:** `12a1b05ae759c21d65123f0cf4c3b11615e4c1f580c463d04960174fc194243d`  
 **Signing certificate SHA-256:** `082d6ffb6fbd0ba7b7d70d3fb0416ce82b5e0d966e523f04201002fc3902c7d1`
 
 **Donate:** Gram (TON) `UQBYE02U0KF3KNbu17oltrV4LnUt6yq4H4k1UJP6W8VH3TDo` · Tron (TRX / USDT-TRC20) `TYzxayq1kgNXs3v9tBUd9oHAtX2eAyFCVH`
