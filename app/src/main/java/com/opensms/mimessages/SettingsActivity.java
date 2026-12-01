@@ -69,6 +69,10 @@ public class SettingsActivity extends Activity {
         g.value(getString(R.string.blocked_messages), "", () -> openBlocked(0));
         g.value(getString(R.string.blocked_contacts), "", () -> openBlocked(1));
         g.value(getString(R.string.blocked_keywords), "", () -> openBlocked(2));
+        g.toggle(getString(R.string.spam_filter), getString(R.string.spam_filter_sub), sp.getBoolean("spam_filter", true),
+                (v, on) -> sp.edit().putBoolean("spam_filter", on).apply());
+        g.toggle(getString(R.string.notif_spam), getString(R.string.notif_spam_sub), sp.getBoolean("notif_spam", false),
+                (v, on) -> sp.edit().putBoolean("notif_spam", on).apply());
         g.toggle(getString(R.string.block_ads), getString(R.string.block_ads_sub), sp.getBoolean("block_ads", false),
                 (v, on) -> sp.edit().putBoolean("block_ads", on).apply());
 

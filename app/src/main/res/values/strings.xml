@@ -272,4 +272,13 @@
     <string name="copy_selected">Copy selection</string>
     <string name="copy_part">Copy part of text</string>
     <string name="select_text_hint">Touch and hold a word, then drag the handles to choose the part you want.</string>
+    <string name="spam">Spam</string>
+    <string name="no_spam">No spam</string>
+    <string name="not_spam">Not spam</string>
+    <string name="report_spam">Move to Spam</string>
+    <string name="moved_to_spam">Moved to Spam</string>
+    <string name="spam_filter">Detect spam automatically</string>
+    <string name="spam_filter_sub">Ads from unknown senders go to Spam, checked on this phone only</string>
+    <string name="notif_spam">Notify for spam</string>
+    <string name="notif_spam_sub">Show notifications for messages that land in Spam</string>
 </resources>

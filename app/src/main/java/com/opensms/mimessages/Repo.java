@@ -35,7 +35,7 @@ public final class Repo {
         public String name = "", snippet = "", draft;
         public long date, pinOrder;
         public int unreadCount;
-        public boolean unread, pinned, muted, service, known, hasAttachment;
+        public boolean unread, pinned, muted, service, known, hasAttachment, spam;
     }
 
     public static final class Reaction {

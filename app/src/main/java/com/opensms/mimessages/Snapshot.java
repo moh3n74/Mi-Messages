@@ -14,7 +14,7 @@ import java.util.List;
 
 /** Small on-disk copy of the conversation list so it appears instantly on launch. */
 public final class Snapshot {
-    private static final int VERSION = 2;
+    private static final int VERSION = 3;
     private Snapshot() {}
 
     private static File file(Context c) { return new File(c.getFilesDir(), "threads.snap"); }
@@ -34,7 +34,7 @@ public final class Snapshot {
                 String snip = s(t.snippet); if (snip.length() > 200) snip = snip.substring(0, 200);
                 o.writeUTF(snip); o.writeUTF(s(t.draft));
                 o.writeBoolean(t.unread); o.writeBoolean(t.pinned); o.writeBoolean(t.muted);
-                o.writeBoolean(t.service); o.writeBoolean(t.known); o.writeBoolean(t.hasAttachment);
+                o.writeBoolean(t.service); o.writeBoolean(t.known); o.writeBoolean(t.hasAttachment); o.writeBoolean(t.spam);
                 o.writeInt(t.unreadCount);
                 o.writeInt(t.addrs.size());
                 for (String a : t.addrs) o.writeUTF(s(a));
@@ -56,7 +56,7 @@ public final class Snapshot {
                 t.name = in.readUTF(); t.snippet = in.readUTF();
                 String d = in.readUTF(); t.draft = d.isEmpty() ? null : d;
                 t.unread = in.readBoolean(); t.pinned = in.readBoolean(); t.muted = in.readBoolean();
-                t.service = in.readBoolean(); t.known = in.readBoolean(); t.hasAttachment = in.readBoolean();
+                t.service = in.readBoolean(); t.known = in.readBoolean(); t.hasAttachment = in.readBoolean(); t.spam = in.readBoolean();
                 t.unreadCount = in.readInt();
                 int a = in.readInt();
                 for (int j = 0; j < a; j++) t.addrs.add(in.readUTF());

@@ -7,8 +7,8 @@ export JAVA_HOME=$T/jdk; export PATH=$JAVA_HOME/bin:$PATH
 BT=$T/sdk/build-tools/34.0.0
 AJAR=$T/sdk/platforms/android-34/android.jar
 PKG=com.opensms.mimessages
-VERSION_CODE=3
-VERSION_NAME=1.2
+VERSION_CODE=4
+VERSION_NAME=1.3
 OUT=build; rm -rf $OUT; mkdir -p $OUT/res $OUT/gen $OUT/classes $OUT/dex
 sed "s#<manifest #<manifest package=\"$PKG\" #" app/src/main/AndroidManifest.xml > $OUT/AndroidManifest.xml
 $BT/aapt2 compile --dir app/src/main/res -o $OUT/res/res.zip

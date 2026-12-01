@@ -272,4 +272,13 @@
     <string name="copy_selected">کپی بخش انتخاب‌شده</string>
     <string name="copy_part">کپی بخشی از متن</string>
     <string name="select_text_hint">روی یک کلمه انگشت را نگه دارید و دسته‌ها را بکشید تا بخش دلخواه انتخاب شود.</string>
+    <string name="spam">اسپم</string>
+    <string name="no_spam">پیام اسپمی نیست</string>
+    <string name="not_spam">اسپم نیست</string>
+    <string name="report_spam">انتقال به اسپم</string>
+    <string name="moved_to_spam">به اسپم منتقل شد</string>
+    <string name="spam_filter">تشخیص خودکار اسپم</string>
+    <string name="spam_filter_sub">پیام‌های تبلیغاتی از فرستنده‌های ناشناس به اسپم می‌روند؛ بررسی فقط روی همین گوشی انجام می‌شود</string>
+    <string name="notif_spam">اعلان برای اسپم</string>
+    <string name="notif_spam_sub">برای پیام‌هایی که به اسپم می‌روند اعلان نشان داده شود</string>
 </resources>

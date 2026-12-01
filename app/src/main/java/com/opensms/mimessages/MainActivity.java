@@ -52,12 +52,14 @@ public class MainActivity extends Activity {
 
     /** Pseudo item: the folded "Notifications" entry. */
     private static final Object FOLDER = new Object();
+    /** Pseudo item: the "Spam" entry at the end of the list. */
+    private static final Object SPAM = new Object();
 
     private final List<Repo.Conv> all = new ArrayList<>();
     private final List<Object> items = new ArrayList<>();
     private List<Repo.Hit> hits = new ArrayList<>();
     private List<String[]> contactHits = new ArrayList<>();
-    private boolean folderMode, searchMode, selectMode;
+    private boolean folderMode, spamMode, searchMode, selectMode;
     private final Set<Long> selected = new HashSet<>();
 
     private ListView list;
@@ -282,14 +284,14 @@ public class MainActivity extends Activity {
     }
 
     private void updateChrome() {
-        String title = getString(folderMode ? R.string.notifications_folder : R.string.messages);
+        String title = getString(spamMode ? R.string.spam : folderMode ? R.string.notifications_folder : R.string.messages);
         bigTitle.setText(title);
         toolbar.setVisibility(searchMode ? View.GONE : View.VISIBLE);
         searchRow.setVisibility(searchMode ? View.VISIBLE : View.GONE);
         bigTitle.setVisibility(searchMode ? View.GONE : View.VISIBLE);
-        fakeSearch.setVisibility(searchMode || folderMode ? View.GONE : View.VISIBLE);
+        fakeSearch.setVisibility(searchMode || folderMode || spamMode ? View.GONE : View.VISIBLE);
         banner.setVisibility(Util.isDefault(this) || searchMode ? View.GONE : View.VISIBLE);
-        backBtn.setVisibility(folderMode || selectMode ? View.VISIBLE : View.GONE);
+        backBtn.setVisibility(folderMode || spamMode || selectMode ? View.VISIBLE : View.GONE);
         backBtn.setImageDrawable(new Icon(this, selectMode ? Icon.CLOSE : Icon.BACK, Ui.label(this), 24));
         selAll.setVisibility(selectMode ? View.VISIBLE : View.GONE);
         menuBtn.setVisibility(selectMode ? View.GONE : View.VISIBLE);
@@ -377,7 +379,7 @@ public class MainActivity extends Activity {
     public void onBackPressed() {
         if (selectMode) { setSelectMode(false); return; }
         if (searchMode) { setSearchMode(false); return; }
-        if (folderMode) { folderMode = false; updateChrome(); rebuild(); list.setSelection(0); return; }
+        if (folderMode || spamMode) { folderMode = false; spamMode = false; updateChrome(); rebuild(); list.setSelection(0); return; }
         super.onBackPressed();
     }
 
@@ -410,6 +412,7 @@ public class MainActivity extends Activity {
                 t.unreadCount = u == null ? (t.unread ? 1 : 0) : u;
                 t.unread = t.unreadCount > 0;
             }
+            Spam.classify(app, res, folders);
             Collections.sort(res, (a, b2) -> Long.compare(b2.date, a.date));
             Snapshot.write(app, res);
             Util.MAIN.post(() -> {
@@ -471,7 +474,10 @@ public class MainActivity extends Activity {
             boolean fold = folding();
             List<Repo.Conv> pinned = new ArrayList<>(), rest = new ArrayList<>();
             Repo.Conv latestService = null;
+            boolean anySpam = false;
             for (Repo.Conv t : all) {
+                if (spamMode) { if (t.spam) rest.add(t); continue; }
+                if (t.spam) { anySpam = true; continue; }
                 if (folderMode) { if (t.service) rest.add(t); continue; }
                 if (fold && t.service && !t.pinned) {
                     if (latestService == null || t.date > latestService.date) latestService = t;
@@ -488,17 +494,18 @@ public class MainActivity extends Activity {
                 rest.add(idx, null);
             }
             for (Repo.Conv t : rest) items.add(t == null ? FOLDER : t);
-            empty.setText(R.string.no_messages);
+            if (anySpam && !folderMode && !spamMode && !selectMode) items.add(SPAM);
+            empty.setText(spamMode ? R.string.no_spam : R.string.no_messages);
         }
         empty.setVisibility(loadedOnce && items.isEmpty() && !(searchMode && q.isEmpty()) ? View.VISIBLE : View.GONE);
         adapter.notifyDataSetChanged();
         if (selectMode) { smallTitle.setText(getString(R.string.selected_n, selected.size())); buildSelectBar(); }
     }
 
-    private Repo.Conv folderSummary(int[] unreadOut) {
+    private Repo.Conv folderSummary(int[] unreadOut, boolean spam) {
         Repo.Conv latest = null;
         int unread = 0;
-        for (Repo.Conv t : all) if (t.service && !t.pinned) {
+        for (Repo.Conv t : all) if (spam ? t.spam : (t.service && !t.spam && !t.pinned)) {
             unread += t.unreadCount;
             if (latest == null || t.date > latest.date) latest = t;
         }
@@ -521,6 +528,7 @@ public class MainActivity extends Activity {
         s.item(getString(R.string.select), Icon.CHECK, false, () -> setSelectMode(true));
         s.item(getString(R.string.favorites), Icon.STAR, false, () -> startActivity(new Intent(this, FavoritesActivity.class)));
         s.item(getString(R.string.scheduled_messages), Icon.CLOCK, false, () -> startActivity(new Intent(this, ScheduledListActivity.class)));
+        s.item(getString(R.string.spam), Icon.BLOCK, false, () -> { folderMode = false; spamMode = true; updateChrome(); rebuild(); list.setSelection(0); });
         s.item(getString(R.string.blocked_messages), Icon.SHIELD, false, () -> startActivity(new Intent(this, BlockedActivity.class)));
         s.item(getString(R.string.trash), Icon.TRASH, false, () -> startActivity(new Intent(this, RecentlyDeletedActivity.class)));
         s.item(getString(R.string.settings), Icon.GEAR, false, () -> startActivity(new Intent(this, SettingsActivity.class)));
@@ -537,7 +545,7 @@ public class MainActivity extends Activity {
     private void markAllRead() {
         if (!requireDefault()) return;
         final List<Long> ids = new ArrayList<>();
-        for (Repo.Conv t : all) if (t.unread && (!folderMode || t.service)) { ids.add(t.id); t.unread = false; t.unreadCount = 0; }
+        for (Repo.Conv t : all) if (t.unread && (spamMode ? t.spam : !t.spam && (!folderMode || t.service))) { ids.add(t.id); t.unread = false; t.unreadCount = 0; }
         rebuild();
         final Context app = getApplicationContext();
         Util.IO.execute(() -> {
@@ -616,8 +624,13 @@ public class MainActivity extends Activity {
         final boolean unmute = allMuted, toPersonal = allService;
         Sheet s = new Sheet(this, getString(R.string.selected_n, sel.size()));
         s.item(getString(unmute ? R.string.show_alerts : R.string.hide_alerts), Icon.BELL_SLASH, false, () -> setMuted(sel, !unmute));
-        s.item(getString(toPersonal ? R.string.move_to_personal : R.string.move_to_notifications), Icon.BELL, false,
-                () -> setFolder(sel, toPersonal ? 0 : 1));
+        if (spamMode) {
+            s.item(getString(R.string.not_spam), Icon.CHECK, false, () -> setFolder(sel, 0));
+        } else {
+            s.item(getString(toPersonal ? R.string.move_to_personal : R.string.move_to_notifications), Icon.BELL, false,
+                    () -> setFolder(sel, toPersonal ? 0 : 1));
+            s.item(getString(R.string.report_spam), Icon.BLOCK, false, () -> setFolder(sel, 2));
+        }
         s.item(getString(R.string.mark_unread), Icon.BUBBLE, false, () -> setRead(sel, false));
         s.show();
     }
@@ -643,10 +656,11 @@ public class MainActivity extends Activity {
 
     private void setFolder(List<Repo.Conv> sel, int service) {
         final List<Long> ids = new ArrayList<>();
-        for (Repo.Conv t : sel) { ids.add(t.id); t.service = service == 1; }
+        for (Repo.Conv t : sel) { ids.add(t.id); t.service = service == 1; t.spam = service == 2; }
         final Context app = getApplicationContext();
         setSelectMode(false);
-        Toast.makeText(this, service == 1 ? R.string.moved_to_notifications : R.string.moved_to_messages, Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, service == 2 ? R.string.moved_to_spam : service == 1 ? R.string.moved_to_notifications : R.string.moved_to_messages, Toast.LENGTH_SHORT).show();
+        if (service == 2) for (Long id : ids) Notifier.cancel(app, id);
         Util.IO.execute(() -> { for (Long id : ids) AppDb.get(app).setFolder(id, service); Util.MAIN.post(this::load); });
     }
 
@@ -721,7 +735,7 @@ public class MainActivity extends Activity {
         public int getViewTypeCount() { return 4; }
         public int getItemViewType(int i) {
             Object o = items.get(i);
-            if (o instanceof Repo.Conv || o == FOLDER) return 0;
+            if (o instanceof Repo.Conv || o == FOLDER || o == SPAM) return 0;
             if (o instanceof String) return 1;
             if (o instanceof Repo.Hit) return 2;
             return 3;
@@ -731,9 +745,9 @@ public class MainActivity extends Activity {
 
         public View getView(int pos, View convert, ViewGroup parent) {
             Object o = items.get(pos);
-            if (o instanceof Repo.Conv || o == FOLDER) {
+            if (o instanceof Repo.Conv || o == FOLDER || o == SPAM) {
                 ConvRow r = convert instanceof ConvRow ? (ConvRow) convert : new ConvRow();
-                if (o == FOLDER) r.bindFolder(); else r.bind((Repo.Conv) o);
+                if (o == FOLDER) r.bindFolder(false); else if (o == SPAM) r.bindFolder(true); else r.bind((Repo.Conv) o);
                 return r;
             }
             if (o instanceof String) {
@@ -760,7 +774,7 @@ public class MainActivity extends Activity {
         final ImageView folderIcon, muteIcon, check, pinIcon;
         final TextView name, date, snippet, badge;
         Repo.Conv conv;
-        boolean isFolder;
+        boolean isFolder, isSpamFolder;
 
         ConvRow() {
             super(MainActivity.this);
@@ -831,7 +845,8 @@ public class MainActivity extends Activity {
             setOnClickListener(v -> {
                 if (isFolder) {
                     if (selectMode) return;
-                    folderMode = true; updateChrome(); rebuild(); list.setSelection(0);
+                    if (isSpamFolder) { spamMode = true; folderMode = false; } else folderMode = true;
+                    updateChrome(); rebuild(); list.setSelection(0);
                     return;
                 }
                 if (conv == null) return;
@@ -850,15 +865,18 @@ public class MainActivity extends Activity {
             setBackground(Ui.pressable(c, pinnedBg ? Ui.fill(c) : Ui.bg(c), 0));
         }
 
-        void bindFolder() {
+        void bindFolder(boolean spam) {
             isFolder = true;
+            isSpamFolder = spam;
             conv = null;
             Context c = getContext();
             int[] u = new int[1];
-            Repo.Conv latest = folderSummary(u);
+            Repo.Conv latest = folderSummary(u, spam);
+            folderIcon.setImageDrawable(new Icon(c, spam ? Icon.BLOCK : Icon.BELL, Color.WHITE, 24));
+            folderIcon.setBackground(Ui.circle(spam ? Ui.red(c) : Ui.blue(c)));
             folderIcon.setVisibility(VISIBLE);
             avatar.setVisibility(INVISIBLE);
-            name.setText(R.string.notifications_folder);
+            name.setText(spam ? R.string.spam : R.string.notifications_folder);
             name.setTypeface(Typeface.create("sans-serif-medium", u[0] > 0 ? Typeface.BOLD : Typeface.NORMAL));
             muteIcon.setVisibility(GONE);
             pinIcon.setVisibility(GONE);

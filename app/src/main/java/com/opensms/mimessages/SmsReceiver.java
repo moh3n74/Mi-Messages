@@ -60,7 +60,9 @@ public class SmsReceiver extends BroadcastReceiver {
                     AppDb.get(c).addOtp(uri.toString(), tid, now);
                     ScheduledReceiver.scheduleOtpClean(c, now + h * 3600_000L + 60_000L);
                 }
-                Notifier.onIncomingSms(c, tid, address);
+                boolean spam = false;
+                try { spam = Spam.incoming(c, tid, address, text); } catch (Exception ignored) { }
+                if (!spam || Util.prefs(c).getBoolean("notif_spam", false)) Notifier.onIncomingSms(c, tid, address);
             } catch (Exception ignored) {
             } finally { pr.finish(); }
         });
