@@ -446,6 +446,7 @@ public final class Repo {
         String[] a = {String.valueOf(tid)};
         try { cr.update(Telephony.Sms.CONTENT_URI, v, "thread_id=? AND (read=0 OR seen=0)", a); } catch (Exception ignored) { }
         try { cr.update(Telephony.Mms.CONTENT_URI, v, "thread_id=? AND (read=0 OR seen=0)", a); } catch (Exception ignored) { }
+        Snapshot.setRead(c, tid, true);
     }
 
     public static void markUnread(Context c, long tid) {
@@ -466,6 +467,7 @@ public final class Repo {
             if (smsId >= 0 && smsDate >= mmsDate) cr.update(Uri.parse("content://sms/" + smsId), v, null, null);
             else if (mmsId >= 0) cr.update(Uri.parse("content://mms/" + mmsId), v, null, null);
         } catch (Exception ignored) { }
+        Snapshot.setRead(c, tid, false);
     }
 
     // ================================================================== delete / Recently Deleted

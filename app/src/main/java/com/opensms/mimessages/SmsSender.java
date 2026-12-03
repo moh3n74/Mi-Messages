@@ -203,12 +203,20 @@ public final class SmsSender {
         boolean group = recipients.size() > 1;
         boolean groupMms = Util.prefs(c).getBoolean("group_mms", true);
         boolean mms = jpeg != null || (subject != null && !subject.isEmpty()) || (group && groupMms);
-        if (mms) return sendMms(c, recipients, text, subject, jpeg, subId);
         Uri first = null;
-        for (String a : recipients) {
+        if (mms) first = sendMms(c, recipients, text, subject, jpeg, subId);
+        else for (String a : recipients) {
             Uri u = sendSms(c, a, text, subId);
             if (first == null) first = u;
         }
+        final Uri sent = first;
+        if (sent != null) Util.BG.execute(() -> {
+            long tid = -1;
+            try (android.database.Cursor cur = c.getContentResolver().query(sent, new String[]{"thread_id"}, null, null, null)) {
+                if (cur != null && cur.moveToFirst()) tid = cur.getLong(0);
+            } catch (Exception ignored) { }
+            Snapshot.refreshThread(c.getApplicationContext(), tid, false, null);
+        });
         return first;
     }
 

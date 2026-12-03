@@ -105,6 +105,7 @@ public class MainActivity extends Activity {
         Util.BG.execute(() -> Repo.maintenance(app, false));
         // Show the last known list instantly from the on-disk snapshot, then refresh in the background.
         List<Repo.Conv> snap = Snapshot.read(this);
+        snapMod = Snapshot.modified(this);
         if (snap != null && all.isEmpty()) {
             all.addAll(snap);
             loadedOnce = true;
@@ -337,6 +338,14 @@ public class MainActivity extends Activity {
             getContentResolver().registerContentObserver(Telephony.Mms.CONTENT_URI, true, observer);
         } catch (Exception ignored) { }
         if (Util.isDefault(this) && !Util.prefs(this).getBoolean("perms_asked", false)) askPermissions();
+        // A message arrived (or was sent/read) while we were away: show the patched snapshot at once,
+        // so the row never flashes the previous message before the full reload lands.
+        long mod = Snapshot.modified(this);
+        if (mod != snapMod && !searchMode && !selectMode) {
+            List<Repo.Conv> snap = Snapshot.read(this);
+            snapMod = mod;
+            if (snap != null) { all.clear(); all.addAll(snap); loadedOnce = true; rebuild(); }
+        }
         load();
     }
 
@@ -385,6 +394,8 @@ public class MainActivity extends Activity {
 
     // ------------------------------------------------------------------ data
 
+    private long snapMod;
+
     private void load() {
         if (!Util.has(this, Manifest.permission.READ_SMS)) {
             all.clear(); loadedOnce = true; rebuild(); return;
@@ -415,8 +426,10 @@ public class MainActivity extends Activity {
             Spam.classify(app, res, folders);
             Collections.sort(res, (a, b2) -> Long.compare(b2.date, a.date));
             Snapshot.write(app, res);
+            final long mod = Snapshot.modified(app);
             Util.MAIN.post(() -> {
                 if (gen != loadGen || isFinishing()) return;
+                snapMod = mod;
                 all.clear();
                 all.addAll(res);
                 loadedOnce = true;

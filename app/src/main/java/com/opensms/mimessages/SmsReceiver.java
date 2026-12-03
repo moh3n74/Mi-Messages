@@ -62,6 +62,7 @@ public class SmsReceiver extends BroadcastReceiver {
                 }
                 boolean spam = false;
                 try { spam = Spam.incoming(c, tid, address, text); } catch (Exception ignored) { }
+                if (uri != null) Snapshot.refreshThread(c, tid, true, spam);
                 if (!spam || Util.prefs(c).getBoolean("notif_spam", false)) Notifier.onIncomingSms(c, tid, address);
             } catch (Exception ignored) {
             } finally { pr.finish(); }

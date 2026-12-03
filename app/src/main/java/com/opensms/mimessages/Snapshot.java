@@ -43,6 +43,63 @@ public final class Snapshot {
         tmp.renameTo(file(c));
     }
 
+    /** Last-modified time of the snapshot file (0 if none). Cheap: safe on the main thread. */
+    public static long modified(Context c) { File f = file(c); return f.exists() ? f.lastModified() : 0; }
+
+    /**
+     * Brings one conversation in the snapshot up to date with its newest message, so the list
+     * shown on launch never flashes an older message. Call off the main thread.
+     */
+    public static synchronized void refreshThread(Context c, long tid, boolean incoming, Boolean spam) {
+        if (tid < 0) return;
+        try {
+            List<Repo.Conv> list = read(c);
+            if (list == null) return;
+            Repo.Page p = Repo.loadMessages(c, tid, Long.MAX_VALUE, 8, 0, false);
+            Repo.Msg newest = null;
+            for (Repo.Msg m : p.msgs) if (!m.hidden && (newest == null || m.date >= newest.date)) newest = m;
+            if (newest == null) return;
+            String snip = newest.body == null ? "" : newest.body;
+            boolean att = !newest.images.isEmpty();
+            if (snip.trim().isEmpty() && att) snip = "\uD83D\uDCF7 " + c.getString(R.string.photo);
+            Repo.Conv t = null;
+            for (Repo.Conv x : list) if (x.id == tid) { t = x; break; }
+            if (t == null) {
+                t = new Repo.Conv();
+                t.id = tid;
+                t.addrs.addAll(Repo.recipients(c, tid));
+                t.name = Util.groupName(c, t.addrs);
+                boolean known = true;
+                for (String a : t.addrs) if (!Util.isKnown(c, a)) { known = false; break; }
+                t.known = known;
+                t.service = !known && t.addrs.size() == 1 && Util.isServiceAddress(t.addrs.get(0));
+                list.add(t);
+            }
+            t.snippet = snip;
+            t.hasAttachment = att;
+            if (newest.date > 0) t.date = newest.date;
+            if (incoming) { t.unread = true; t.unreadCount = Math.max(0, t.unreadCount) + 1; }
+            else t.draft = null;
+            if (spam != null) t.spam = spam;
+            java.util.Collections.sort(list, (a, b) -> Long.compare(b.date, a.date));
+            write(c, list);
+        } catch (Exception ignored) { }
+    }
+
+    /** Updates the read state of one conversation in the snapshot. Call off the main thread. */
+    public static synchronized void setRead(Context c, long tid, boolean read) {
+        try {
+            List<Repo.Conv> list = read(c);
+            if (list == null) return;
+            for (Repo.Conv t : list) if (t.id == tid) {
+                if (t.unread == !read) return;
+                t.unread = !read; t.unreadCount = read ? 0 : Math.max(1, t.unreadCount);
+                write(c, list);
+                return;
+            }
+        } catch (Exception ignored) { }
+    }
+
     public static List<Repo.Conv> read(Context c) {
         File f = file(c);
         if (!f.exists() || !Util.has(c, android.Manifest.permission.READ_SMS)) return null;

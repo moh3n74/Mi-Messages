@@ -107,6 +107,7 @@ public final class Notifier {
         try (Cursor cur = c.getContentResolver().query(uri, new String[]{"thread_id"}, null, null, null)) {
             if (cur != null && cur.moveToFirst()) tid = cur.getLong(0);
         } catch (Exception ignored) { }
+        Snapshot.refreshThread(c, tid, true, null);
         String from = m.from != null ? m.from : fallbackFrom;
         if (!shouldAlert(c, tid, from)) return;
         post(c, tid, from);
