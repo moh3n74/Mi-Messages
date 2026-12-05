@@ -35,11 +35,7 @@ public class TemplatesActivity extends Activity {
         g.barAction(add);
         g.section(null);
         if (l.isEmpty()) {
-            TextView t = Ui.text(this, 15, Ui.secondary(this), false);
-            t.setText(R.string.no_phrases);
-            t.setGravity(Gravity.CENTER);
-            t.setPadding(0, Ui.dp(this, 24), 0, Ui.dp(this, 24));
-            g.custom(t);
+            g.empty(getString(R.string.no_phrases), Icon.TEMPLATE);
         }
         for (int i = 0; i < l.size(); i++) {
             final int idx = i;

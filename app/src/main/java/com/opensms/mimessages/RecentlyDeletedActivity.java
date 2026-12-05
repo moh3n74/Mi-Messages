@@ -46,9 +46,7 @@ public class RecentlyDeletedActivity extends Activity {
         g.footer(getString(R.string.recently_deleted_info));
         g.section(null);
         if (byConv.isEmpty()) {
-            TextView t = Ui.text(this, 16, Ui.secondary(this), false);
-            t.setText(R.string.no_messages);
-            g.custom(t);
+            g.empty(getString(R.string.no_messages), Icon.TRASH);
         }
         long now = System.currentTimeMillis();
         for (final Map.Entry<String, List<AppDb.Deleted>> e : byConv.entrySet()) {

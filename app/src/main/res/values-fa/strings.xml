@@ -198,6 +198,36 @@
     <string name="color_purple">بنفش</string>
     <string name="color_pink">صورتی</string>
     <string name="color_teal">فیروزه‌ای</string>
+    <string name="color_red">قرمز</string>
+    <string name="color_indigo">نیلی</string>
+    <string name="color_gold">طلایی</string>
+    <string name="color_graphite">گرافیتی</string>
+    <string name="color_xiaomi_blue">آبی شیائومی</string>
+    <string name="theme">پوسته</string>
+    <string name="theme_colors">رنگ‌ها</string>
+    <string name="theme_mode">روشن / تاریک</string>
+    <string name="amoled">مشکی AMOLED</string>
+    <string name="amoled_sub">سطوح کاملاً مشکی در حالت تاریک؛ مصرف باتری کمتر در صفحه‌های OLED.</string>
+    <string name="theme_preview">پیش‌نمایش</string>
+    <string name="preview_in">سلام! رنگ‌های جدید را دیدی؟</string>
+    <string name="preview_out">آره، خیلی قشنگ شده</string>
+    <string name="preview_name">سارا</string>
+    <string name="theme_applied">پوسته اعمال شد</string>
+    <string name="mode_light">روشن</string>
+    <string name="mode_dark">تاریک</string>
+    <string name="select_all">انتخاب همه</string>
+    <string name="copy_selected">کپی بخش انتخاب‌شده</string>
+    <string name="copy_part">کپی بخشی از متن</string>
+    <string name="select_text_hint">روی یک کلمه انگشت را نگه دارید و دسته‌ها را بکشید تا بخش دلخواه انتخاب شود.</string>
+    <string name="spam">اسپم</string>
+    <string name="no_spam">پیام اسپمی نیست</string>
+    <string name="not_spam">اسپم نیست</string>
+    <string name="report_spam">انتقال به اسپم</string>
+    <string name="moved_to_spam">به اسپم منتقل شد</string>
+    <string name="spam_filter">تشخیص خودکار اسپم</string>
+    <string name="spam_filter_sub">پیام‌های تبلیغاتی از فرستنده‌های ناشناس به اسپم می‌روند؛ بررسی فقط روی همین گوشی انجام می‌شود</string>
+    <string name="notif_spam">اعلان برای اسپم</string>
+    <string name="notif_spam_sub">برای پیام‌هایی که به اسپم می‌روند اعلان نشان داده شود</string>
     <string name="font_size">اندازه قلم</string>
     <string name="font_small">کوچک</string>
     <string name="font_normal">معمولی</string>
@@ -268,17 +298,4 @@
         <item>لطفاً هر وقت تونستی تماس بگیر.</item>
         <item>در جلسه هستم.</item>
     </string-array>
-    <string name="select_all">انتخاب همه</string>
-    <string name="copy_selected">کپی بخش انتخاب‌شده</string>
-    <string name="copy_part">کپی بخشی از متن</string>
-    <string name="select_text_hint">روی یک کلمه انگشت را نگه دارید و دسته‌ها را بکشید تا بخش دلخواه انتخاب شود.</string>
-    <string name="spam">اسپم</string>
-    <string name="no_spam">پیام اسپمی نیست</string>
-    <string name="not_spam">اسپم نیست</string>
-    <string name="report_spam">انتقال به اسپم</string>
-    <string name="moved_to_spam">به اسپم منتقل شد</string>
-    <string name="spam_filter">تشخیص خودکار اسپم</string>
-    <string name="spam_filter_sub">پیام‌های تبلیغاتی از فرستنده‌های ناشناس به اسپم می‌روند؛ بررسی فقط روی همین گوشی انجام می‌شود</string>
-    <string name="notif_spam">اعلان برای اسپم</string>
-    <string name="notif_spam_sub">برای پیام‌هایی که به اسپم می‌روند اعلان نشان داده شود</string>
 </resources>

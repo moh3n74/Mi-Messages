@@ -72,6 +72,31 @@ public final class Notifier {
         try { nm(c).cancel((int) threadId); } catch (Exception ignored) { }
     }
 
+    /**
+     * Fully removes a thread's notification (v1.5: after an inline reply or "Mark as read").
+     * Cancels it by id (no tag is used when posting), any other active entry for the same id/tag,
+     * and any group summary that would be left with no children (system auto-group on Android 7+).
+     * Cancelling - never re-posting - also ends the inline-reply spinner on Android 7+.
+     */
+    public static void dismissThread(Context c, long threadId) {
+        NotificationManager m = nm(c);
+        int id = (int) threadId;
+        try { m.cancel(id); } catch (Exception ignored) { }
+        if (Build.VERSION.SDK_INT < 23) return;
+        try {
+            android.service.notification.StatusBarNotification[] act = m.getActiveNotifications();
+            int children = 0;
+            for (android.service.notification.StatusBarNotification s : act) {
+                if (s.getId() == id) { m.cancel(s.getTag(), s.getId()); continue; }
+                if ((s.getNotification().flags & Notification.FLAG_GROUP_SUMMARY) == 0) children++;
+            }
+            if (children == 0) {
+                for (android.service.notification.StatusBarNotification s : act)
+                    if ((s.getNotification().flags & Notification.FLAG_GROUP_SUMMARY) != 0) m.cancel(s.getTag(), s.getId());
+            }
+        } catch (Exception ignored) { }
+    }
+
     static PendingIntent openThread(Context c, long threadId, String address) {
         Intent main = new Intent(c, MainActivity.class);
         Intent chat = new Intent(c, ChatActivity.class);
@@ -121,7 +146,7 @@ public final class Notifier {
         boolean group = rec.size() > 1;
         String address = !rec.isEmpty() ? rec.get(0) : fallbackAddress;
         List<Line> lines = unreadLines(c, threadId, group);
-        if (lines.isEmpty()) return;
+        if (lines.isEmpty()) { dismissThread(c, threadId); return; }
         Line last = lines.get(lines.size() - 1);
         String title = group ? Util.groupName(c, rec) : Util.contactName(c, address);
         String code = Util.smartOtp(c) ? Util.findCode(last.text) : null;

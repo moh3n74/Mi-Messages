@@ -15,12 +15,14 @@ import java.util.List;
 
 /** Settings in the Xiaomi grouped-list style. */
 public class SettingsActivity extends Activity {
+    private final String[] sig = new String[1];
     private TextView defaultValue, keepValue, accentValue, themeValue, fontValue, otpValue, simValue;
 
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         Ui.applyTheme(this);
+        sig[0] = Ui.styleSig(this);
         build();
     }
 
@@ -78,7 +80,7 @@ public class SettingsActivity extends Activity {
 
         g.section(getString(R.string.sec_appearance));
         themeValue = g.value(getString(R.string.dark_mode), "", this::chooseTheme);
-        accentValue = g.value(getString(R.string.bubble_color), "", this::chooseAccent);
+        accentValue = g.value(getString(R.string.theme), "", () -> startActivity(new Intent(this, ThemeActivity.class)));
         fontValue = g.value(getString(R.string.font_size), "", this::chooseFont);
 
         g.section(getString(R.string.sec_history));
@@ -142,15 +144,6 @@ public class SettingsActivity extends Activity {
         });
     }
 
-    private void chooseAccent() {
-        final String[] opts = new String[Ui.ACCENTS.length];
-        for (int i = 0; i < opts.length; i++) opts[i] = getString(Ui.ACCENT_NAMES[i]);
-        Sheet.choose(this, getString(R.string.bubble_color), opts, Util.prefs(this).getInt("accent", 0), w -> {
-            Util.prefs(this).edit().putInt("accent", w).apply();
-            refresh();
-        });
-    }
-
     private void chooseTheme() {
         final String[] opts = {getString(R.string.theme_system), getString(R.string.theme_light), getString(R.string.theme_dark)};
         Sheet.choose(this, getString(R.string.dark_mode), opts, Ui.themeMode(this), w -> {
@@ -163,6 +156,7 @@ public class SettingsActivity extends Activity {
         final String[] opts = {getString(R.string.font_small), getString(R.string.font_normal), getString(R.string.font_large), getString(R.string.font_xl)};
         Sheet.choose(this, getString(R.string.font_size), opts, Util.prefs(this).getInt("font", 1), w -> {
             Util.prefs(this).edit().putInt("font", w).apply();
+            sig[0] = Ui.styleSig(this);
             refresh();
         });
     }
@@ -185,9 +179,8 @@ public class SettingsActivity extends Activity {
     private void refresh() {
         if (defaultValue == null) return;
         SharedPreferences sp = Util.prefs(this);
-        int ai = sp.getInt("accent", 0);
-        accentValue.setText(Ui.ACCENT_NAMES[ai >= 0 && ai < Ui.ACCENT_NAMES.length ? ai : 0]);
-        accentValue.setTextColor(Ui.accent(this));
+        accentValue.setText(Ui.THEME_NAMES[Ui.themeIndex(this)]);
+        accentValue.setTextColor(Ui.blue(this));
         int tm = Ui.themeMode(this);
         themeValue.setText(tm == 1 ? R.string.theme_light : tm == 2 ? R.string.theme_dark : R.string.theme_system);
         int f = sp.getInt("font", 1);
@@ -202,5 +195,9 @@ public class SettingsActivity extends Activity {
         simValue.setText(simLabel);
     }
 
-    @Override protected void onResume() { super.onResume(); refresh(); }
+    @Override protected void onResume() {
+        super.onResume();
+        if (Ui.recreateIfChanged(this, sig)) return;
+        refresh();
+    }
 }

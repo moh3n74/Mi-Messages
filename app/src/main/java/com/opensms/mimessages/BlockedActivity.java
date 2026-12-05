@@ -131,11 +131,7 @@ public class BlockedActivity extends Activity {
     }
 
     private void emptyRow(Grouped g, int text) {
-        TextView t = Ui.text(this, 15, Ui.secondary(this), false);
-        t.setText(text);
-        t.setGravity(Gravity.CENTER);
-        t.setPadding(0, Ui.dp(this, 24), 0, Ui.dp(this, 24));
-        g.custom(t);
+        g.empty(getString(text), Icon.SHIELD);
     }
 
     private String reason(String r) {

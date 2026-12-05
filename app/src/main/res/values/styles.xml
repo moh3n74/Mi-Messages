@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Colour themes T0..T9 (see Ui.THEMES; keep the two tables in sync). -->
 <resources>
     <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:colorAccent">#3482FF</item>
@@ -8,6 +9,17 @@
         <item name="android:statusBarColor">#FFFFFF</item>
         <item name="android:navigationBarColor">#FFFFFF</item>
         <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowAnimationStyle">@style/Anim.Fade</item>
+    </style>
+    <style name="Anim.Fade" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/fade_in_short</item>
+        <item name="android:activityOpenExitAnimation">@anim/hold</item>
+        <item name="android:activityCloseEnterAnimation">@anim/hold</item>
+        <item name="android:activityCloseExitAnimation">@anim/fade_out_short</item>
+        <item name="android:taskOpenEnterAnimation">@anim/fade_in_short</item>
+        <item name="android:taskOpenExitAnimation">@anim/hold</item>
+        <item name="android:taskCloseEnterAnimation">@anim/hold</item>
+        <item name="android:taskCloseExitAnimation">@anim/fade_out_short</item>
     </style>
     <style name="AppTheme.Light" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:colorAccent">#3482FF</item>
@@ -15,6 +27,7 @@
         <item name="android:colorPrimaryDark">#FFFFFF</item>
         <item name="android:windowBackground">@android:color/white</item>
         <item name="android:alertDialogTheme">@style/Dialog.Light</item>
+        <item name="android:windowAnimationStyle">@style/Anim.Fade</item>
     </style>
     <style name="AppTheme.Dark" parent="@android:style/Theme.Material.NoActionBar">
         <item name="android:colorAccent">#3D8BFF</item>
@@ -22,6 +35,7 @@
         <item name="android:colorPrimaryDark">#000000</item>
         <item name="android:windowBackground">@android:color/black</item>
         <item name="android:alertDialogTheme">@style/Dialog.Dark</item>
+        <item name="android:windowAnimationStyle">@style/Anim.Fade</item>
     </style>
     <style name="Dialog.Light" parent="@android:style/Theme.Material.Light.Dialog.Alert">
         <item name="android:colorAccent">#3482FF</item>
@@ -29,9 +43,50 @@
     <style name="Dialog.Dark" parent="@android:style/Theme.Material.Dialog.Alert">
         <item name="android:colorAccent">#3D8BFF</item>
     </style>
+    <style name="AppTheme.Light.T0"><item name="android:colorAccent">#3482FF</item><item name="android:alertDialogTheme">@style/Dialog.Light.T0</item></style>
+    <style name="AppTheme.Dark.T0"><item name="android:colorAccent">#3D8BFF</item><item name="android:alertDialogTheme">@style/Dialog.Dark.T0</item></style>
+    <style name="Dialog.Light.T0"><item name="android:colorAccent">#3482FF</item></style>
+    <style name="Dialog.Dark.T0"><item name="android:colorAccent">#3D8BFF</item></style>
+    <style name="AppTheme.Light.T1"><item name="android:colorAccent">#1E9E50</item><item name="android:alertDialogTheme">@style/Dialog.Light.T1</item></style>
+    <style name="AppTheme.Dark.T1"><item name="android:colorAccent">#2FC46A</item><item name="android:alertDialogTheme">@style/Dialog.Dark.T1</item></style>
+    <style name="Dialog.Light.T1"><item name="android:colorAccent">#1E9E50</item></style>
+    <style name="Dialog.Dark.T1"><item name="android:colorAccent">#2FC46A</item></style>
+    <style name="AppTheme.Light.T2"><item name="android:colorAccent">#7B4FE0</item><item name="android:alertDialogTheme">@style/Dialog.Light.T2</item></style>
+    <style name="AppTheme.Dark.T2"><item name="android:colorAccent">#9A7BFF</item><item name="android:alertDialogTheme">@style/Dialog.Dark.T2</item></style>
+    <style name="Dialog.Light.T2"><item name="android:colorAccent">#7B4FE0</item></style>
+    <style name="Dialog.Dark.T2"><item name="android:colorAccent">#9A7BFF</item></style>
+    <style name="AppTheme.Light.T3"><item name="android:colorAccent">#E8650A</item><item name="android:alertDialogTheme">@style/Dialog.Light.T3</item></style>
+    <style name="AppTheme.Dark.T3"><item name="android:colorAccent">#FF9A3A</item><item name="android:alertDialogTheme">@style/Dialog.Dark.T3</item></style>
+    <style name="Dialog.Light.T3"><item name="android:colorAccent">#E8650A</item></style>
+    <style name="Dialog.Dark.T3"><item name="android:colorAccent">#FF9A3A</item></style>
+    <style name="AppTheme.Light.T4"><item name="android:colorAccent">#E63E7A</item><item name="android:alertDialogTheme">@style/Dialog.Light.T4</item></style>
+    <style name="AppTheme.Dark.T4"><item name="android:colorAccent">#FF6FA3</item><item name="android:alertDialogTheme">@style/Dialog.Dark.T4</item></style>
+    <style name="Dialog.Light.T4"><item name="android:colorAccent">#E63E7A</item></style>
+    <style name="Dialog.Dark.T4"><item name="android:colorAccent">#FF6FA3</item></style>
+    <style name="AppTheme.Light.T5"><item name="android:colorAccent">#E5392F</item><item name="android:alertDialogTheme">@style/Dialog.Light.T5</item></style>
+    <style name="AppTheme.Dark.T5"><item name="android:colorAccent">#FF5A4E</item><item name="android:alertDialogTheme">@style/Dialog.Dark.T5</item></style>
+    <style name="Dialog.Light.T5"><item name="android:colorAccent">#E5392F</item></style>
+    <style name="Dialog.Dark.T5"><item name="android:colorAccent">#FF5A4E</item></style>
+    <style name="AppTheme.Light.T6"><item name="android:colorAccent">#0F978F</item><item name="android:alertDialogTheme">@style/Dialog.Light.T6</item></style>
+    <style name="AppTheme.Dark.T6"><item name="android:colorAccent">#2EC4B6</item><item name="android:alertDialogTheme">@style/Dialog.Dark.T6</item></style>
+    <style name="Dialog.Light.T6"><item name="android:colorAccent">#0F978F</item></style>
+    <style name="Dialog.Dark.T6"><item name="android:colorAccent">#2EC4B6</item></style>
+    <style name="AppTheme.Light.T7"><item name="android:colorAccent">#4F5BD5</item><item name="android:alertDialogTheme">@style/Dialog.Light.T7</item></style>
+    <style name="AppTheme.Dark.T7"><item name="android:colorAccent">#7C87FF</item><item name="android:alertDialogTheme">@style/Dialog.Dark.T7</item></style>
+    <style name="Dialog.Light.T7"><item name="android:colorAccent">#4F5BD5</item></style>
+    <style name="Dialog.Dark.T7"><item name="android:colorAccent">#7C87FF</item></style>
+    <style name="AppTheme.Light.T8"><item name="android:colorAccent">#B88600</item><item name="android:alertDialogTheme">@style/Dialog.Light.T8</item></style>
+    <style name="AppTheme.Dark.T8"><item name="android:colorAccent">#F2C230</item><item name="android:alertDialogTheme">@style/Dialog.Dark.T8</item></style>
+    <style name="Dialog.Light.T8"><item name="android:colorAccent">#B88600</item></style>
+    <style name="Dialog.Dark.T8"><item name="android:colorAccent">#F2C230</item></style>
+    <style name="AppTheme.Light.T9"><item name="android:colorAccent">#3C3C43</item><item name="android:alertDialogTheme">@style/Dialog.Light.T9</item></style>
+    <style name="AppTheme.Dark.T9"><item name="android:colorAccent">#D0D0D0</item><item name="android:alertDialogTheme">@style/Dialog.Dark.T9</item></style>
+    <style name="Dialog.Light.T9"><item name="android:colorAccent">#3C3C43</item></style>
+    <style name="Dialog.Dark.T9"><item name="android:colorAccent">#D0D0D0</item></style>
     <style name="AppTheme.Viewer" parent="@android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">@android:color/black</item>
         <item name="android:statusBarColor">#000000</item>
         <item name="android:navigationBarColor">#000000</item>
+        <item name="android:windowAnimationStyle">@style/Anim.Fade</item>
     </style>
 </resources>

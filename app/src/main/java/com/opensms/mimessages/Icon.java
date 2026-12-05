@@ -16,7 +16,7 @@ public class Icon extends Drawable {
             CHEVRON_RIGHT = 7, BELL_SLASH = 8, PHONE = 9, INFO = 10, TRASH = 11, CHECK = 12, CAMERA = 13,
             BUBBLE = 14, CLOSE = 15, PIN = 16, CLOCK = 17, PERSON = 18, SHARE = 19, BLOCK = 20, DOTS = 21,
             STAR = 22, STAR_FILLED = 23, MORE_V = 24, GALLERY = 25, LOCATION = 26, TEMPLATE = 27, CARD = 28, GEAR = 29,
-            SEND = 30, COPY = 31, FORWARD = 32, TEXT_SELECT = 33, BELL = 34, READ = 35, SHIELD = 36, BACK = 37;
+            SEND = 30, COPY = 31, FORWARD = 32, TEXT_SELECT = 33, BELL = 34, READ = 35, SHIELD = 36, BACK = 37, PALETTE = 38;
 
     private final int type;
     private final int size;
@@ -284,6 +284,18 @@ public class Icon extends Drawable {
                 path.moveTo(4.5f * u, 12 * u); path.lineTo(20 * u, 12 * u);
                 c.drawPath(path, p);
                 p.setStrokeWidth(stroke);
+                break;
+            case PALETTE:
+                // painter's palette: open ring with a thumb notch and three paint dots
+                path.addArc(new RectF(3 * u, 3 * u, 21 * u, 21 * u), 60, 280);
+                path.quadTo(16 * u, 13 * u, 14.5f * u, 15.5f * u);
+                path.quadTo(13.5f * u, 18 * u, 16.5f * u, 19.8f * u);
+                c.drawPath(path, p);
+                p.setStyle(Paint.Style.FILL);
+                c.drawCircle(8 * u, 10 * u, 1.5f * u, p);
+                c.drawCircle(12 * u, 7.5f * u, 1.5f * u, p);
+                c.drawCircle(8.5f * u, 15 * u, 1.5f * u, p);
+                p.setStyle(Paint.Style.STROKE);
                 break;
             case DOTS:
                 p.setStyle(Paint.Style.FILL);

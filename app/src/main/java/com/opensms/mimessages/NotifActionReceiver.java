@@ -31,28 +31,44 @@ public class NotifActionReceiver extends BroadcastReceiver {
             case ACTION_REPLY: {
                 Bundle r = RemoteInput.getResultsFromIntent(intent);
                 CharSequence text = r == null ? null : r.getCharSequence(KEY_REPLY);
-                if (text == null || text.toString().trim().isEmpty() || tid < 0) return;
-                final String body = text.toString();
-                if (!Util.isDefault(c)) { Toast.makeText(c, R.string.need_default, Toast.LENGTH_LONG).show(); return; }
+                if (tid < 0) return;
+                final boolean empty = text == null || text.toString().trim().isEmpty();
+                final boolean canSend = Util.isDefault(c);
+                if (!canSend) Toast.makeText(c, R.string.need_default, Toast.LENGTH_LONG).show();
+                // Cancel at once (never update) so Android 7+ drops the inline-reply spinner.
+                Notifier.dismissThread(c, tid);
+                final String body = empty ? null : text.toString();
                 final PendingResult pr = goAsync();
                 Util.RX.execute(() -> {
                     try {
+                        if (body == null || !canSend) {
+                            // nothing was sent: bring the (unread) notification back, freshly posted
+                            try { Notifier.post(c, tid, null); } catch (Exception ignored) { }
+                            return;
+                        }
                         List<String> rec = Repo.recipients(c, tid);
                         if (!rec.isEmpty()) {
                             String key = rec.size() == 1 ? Util.norm(rec.get(0)) : "t" + tid;
                             SmsSender.sendToConversation(c, rec, body, null, null, Util.preferredSim(c, key));
                         }
                         Repo.markRead(c, tid);
-                        Notifier.cancel(c, tid);
+                        Snapshot.setRead(c, tid, true);
                     } catch (Exception ignored) {
-                    } finally { pr.finish(); }
+                    } finally {
+                        if (body != null && canSend) Notifier.dismissThread(c, tid);
+                        pr.finish();
+                    }
                 });
                 break;
             }
             case ACTION_MARK_READ: {
+                if (tid < 0) return;
+                Notifier.dismissThread(c, tid);
                 final PendingResult pr = goAsync();
                 Util.RX.execute(() -> {
-                    try { Repo.markRead(c, tid); Notifier.cancel(c, tid); } finally { pr.finish(); }
+                    try { Repo.markRead(c, tid); Snapshot.setRead(c, tid, true); }
+                    catch (Exception ignored) { }
+                    finally { Notifier.dismissThread(c, tid); pr.finish(); }
                 });
                 break;
             }
@@ -70,7 +86,8 @@ public class NotifActionReceiver extends BroadcastReceiver {
                 Util.RX.execute(() -> {
                     try {
                         Repo.markRead(c, tid);
-                        Notifier.cancel(c, tid);
+                        Snapshot.setRead(c, tid, true);
+                        Notifier.dismissThread(c, tid);
                         if (del && key != null) deleteByKey(c, tid, key);
                     } finally { pr.finish(); }
                 });

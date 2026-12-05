@@ -343,18 +343,19 @@ public class ChatActivity extends Activity {
         // ---- composer: + | field (counter) | send button(s)
         composer = new LinearLayout(this);
         composer.setGravity(Gravity.BOTTOM);
-        composer.setBackgroundColor(Ui.bottomBar(this));
-        composer.setPadding(Ui.dp(this, 10), Ui.dp(this, 8), Ui.dp(this, 10), Ui.dp(this, 8));
-        plusBtn = iconButton(Icon.PLUS, Ui.label(this), 22);
-        plusBtn.setBackground(Ui.pressable(this, Ui.fill(this), Ui.dp(this, 20)));
+        // v1.5: flat floating composer - no grey bar, a rounded input pill and circular buttons.
+        composer.setBackgroundColor(Ui.bg(this));
+        composer.setPadding(Ui.dp(this, 12), Ui.dp(this, 6), Ui.dp(this, 12), Ui.dp(this, 10));
+        plusBtn = iconButton(Icon.PLUS, Ui.secondary(this), 22);
+        plusBtn.setBackground(Ui.pressable(this, Ui.fill(this), Ui.dp(this, 22)));
         plusBtn.setOnClickListener(v -> showPanel(panel.getVisibility() != View.VISIBLE));
-        LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(Ui.dp(this, 40), Ui.dp(this, 40));
+        LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(Ui.dp(this, 44), Ui.dp(this, 44));
         plp.setMarginEnd(Ui.dp(this, 8));
         composer.addView(plusBtn, plp);
 
         LinearLayout field = new LinearLayout(this);
         field.setOrientation(LinearLayout.VERTICAL);
-        field.setBackground(Ui.round(Ui.bg(this), Ui.dp(this, 20)));
+        field.setBackground(Ui.round(Ui.fill(this), Ui.dp(this, 22)));
         subjectField = new EditText(this);
         subjectField.setHint(R.string.subject);
         subjectField.setHintTextColor(Ui.tertiary(this));
@@ -376,12 +377,13 @@ public class ChatActivity extends Activity {
         input.setTextSize(16 * fs);
         input.setMaxLines(6);
         input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES | InputType.TYPE_TEXT_FLAG_AUTO_CORRECT);
-        input.setPadding(Ui.dp(this, 14), Ui.dp(this, 9), Ui.dp(this, 6), Ui.dp(this, 9));
+        input.setPadding(Ui.dp(this, 16), Ui.dp(this, 11), Ui.dp(this, 6), Ui.dp(this, 11));
+        input.setHighlightColor(Ui.highlight(this));
         input.setOnFocusChangeListener((v, f) -> { if (f) showPanel(false); });
         input.setOnClickListener(v -> showPanel(false));
         inRow.addView(input, new LinearLayout.LayoutParams(0, -2, 1));
         counter = Ui.text(this, 11, Ui.secondary(this), false);
-        counter.setPadding(Ui.dp(this, 4), 0, Ui.dp(this, 12), Ui.dp(this, 11));
+        counter.setPadding(Ui.dp(this, 4), 0, Ui.dp(this, 14), Ui.dp(this, 13));
         counter.setVisibility(View.GONE);
         inRow.addView(counter);
         field.addView(inRow, new LinearLayout.LayoutParams(-1, -2));
@@ -642,12 +644,12 @@ public class ChatActivity extends Activity {
             for (final SubscriptionInfo s : sims) {
                 final int sid = s.getSubscriptionId();
                 FrameLayout f = new FrameLayout(this);
-                f.setBackground(Ui.pressable(this, Ui.accent(this), Ui.dp(this, 20)));
+                f.setBackground(Ui.pressable(this, Ui.accent(this), Ui.dp(this, 22)));
                 ImageView iv = new ImageView(this);
-                iv.setImageDrawable(new Icon(this, Icon.SEND, Color.WHITE, 16));
+                iv.setImageDrawable(new Icon(this, Icon.SEND, Ui.onAccent(this), 16));
                 iv.setScaleType(ImageView.ScaleType.CENTER);
                 f.addView(iv, new FrameLayout.LayoutParams(-1, -1));
-                TextView n = Ui.text(this, 10, Color.WHITE, true);
+                TextView n = Ui.text(this, 10, Ui.onAccent(this), true);
                 n.setText(String.format(Locale.getDefault(), "%d", s.getSimSlotIndex() + 1));
                 FrameLayout.LayoutParams nl = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.END);
                 nl.setMargins(0, 0, Ui.dp(this, 7), Ui.dp(this, 3));
@@ -655,19 +657,19 @@ public class ChatActivity extends Activity {
                 f.setContentDescription(Util.simLabel(this, s));
                 f.setOnClickListener(v -> doSend(sid));
                 f.setOnLongClickListener(v -> { scheduleSend(sid); return true; });
-                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(Ui.dp(this, 40), Ui.dp(this, 40));
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(Ui.dp(this, 44), Ui.dp(this, 44));
                 lp.setMarginStart(Ui.dp(this, 8));
                 sendBox.addView(f, lp);
             }
         } else {
             ImageView b = new ImageView(this);
-            b.setImageDrawable(new Icon(this, Icon.SEND, Color.WHITE, 18));
+            b.setImageDrawable(new Icon(this, Icon.SEND, Ui.onAccent(this), 20));
             b.setScaleType(ImageView.ScaleType.CENTER);
-            b.setBackground(Ui.pressable(this, Ui.accent(this), Ui.dp(this, 20)));
+            b.setBackground(Ui.pressable(this, Ui.accent(this), Ui.dp(this, 22)));
             b.setContentDescription(getString(R.string.send));
             b.setOnClickListener(v -> doSend(subId));
             b.setOnLongClickListener(v -> { scheduleSend(subId); return true; });
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(Ui.dp(this, 40), Ui.dp(this, 40));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(Ui.dp(this, 44), Ui.dp(this, 44));
             lp.setMarginStart(Ui.dp(this, 8));
             sendBox.addView(b, lp);
         }
@@ -1493,7 +1495,7 @@ public class ChatActivity extends Activity {
                 GradientDrawable g = Ui.circle(sel ? Ui.blue(c) : Color.TRANSPARENT);
                 if (!sel) g.setStroke(Ui.dp(c, 1.5f), Ui.tertiary(c));
                 check.setBackground(g);
-                check.setImageDrawable(sel ? new Icon(c, Icon.CHECK, Color.WHITE, 14) : null);
+                check.setImageDrawable(sel ? new Icon(c, Icon.CHECK, Ui.onAccent(c), 14) : null);
             }
 
             int side = Ui.dp(c, 16);
@@ -1527,8 +1529,10 @@ public class ChatActivity extends Activity {
                 if (!big && !m.notDownloaded) {
                     try { Linkify.addLinks(bubble, Linkify.WEB_URLS | Linkify.EMAIL_ADDRESSES | Linkify.PHONE_NUMBERS); } catch (Exception ignored) { }
                 }
-                bubble.setTextColor(m.out ? Color.WHITE : Ui.label(c));
-                bubble.setLinkTextColor(m.out ? Color.WHITE : Ui.blue(c));
+                int onOut = Ui.onBubble(c);
+                bubble.setTextColor(m.out && !big ? onOut : Ui.label(c));
+                bubble.setLinkTextColor(m.out && !big ? onOut : Ui.blue(c));
+                bubble.setHighlightColor(Ui.highlight(c));
                 if (big) {
                     bubble.setTextSize(42);
                     bubble.setBackground(null);
@@ -1537,9 +1541,13 @@ public class ChatActivity extends Activity {
                     bubble.setTextSize(16 * fs);
                     bubble.setBackground(bd);
                     int col0 = m.out ? Ui.accent(c) : Ui.incoming(c);
-                    if (flashKey != null && flashKey.equals(m.key)) col0 = Ui.orange(c);
+                    if (flashKey != null && flashKey.equals(m.key)) {
+                        col0 = Ui.orange(c);
+                        bubble.setTextColor(Ui.onColor(col0));
+                        bubble.setLinkTextColor(Ui.onColor(col0));
+                    }
                     bd.set(col0, physicalRight, contPrev, contNext, false);
-                    bubble.setPadding(Ui.dp(c, 14), Ui.dp(c, 9), Ui.dp(c, 14), Ui.dp(c, 9));
+                    bubble.setPadding(Ui.dp(c, 15), Ui.dp(c, 10), Ui.dp(c, 15), Ui.dp(c, 10));
                 }
             }
 

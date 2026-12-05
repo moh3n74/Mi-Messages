@@ -8,20 +8,20 @@
 
 ## دانلود
 
-آخرین نسخه (APK): [MiMessages-1.4.apk](apk/MiMessages-1.4.apk) — یا از بخش [Releases](https://github.com/moh3n74/Mi-Messages/releases).
+آخرین نسخه (APK): [MiMessages-1.5.apk](apk/MiMessages-1.5.apk) — یا از بخش [Releases](https://github.com/moh3n74/Mi-Messages/releases).
 
 ### بررسی صحت فایل (SHA-256)
 
-- هش فایل `MiMessages-1.4.apk`:
+- هش فایل `MiMessages-1.5.apk`:
 ```
-562fc8736f00a95b12345426c041051fa671610b32e7ca8f2414e33cafa9df5e
+c530f972530ff33791efb56b830f98e6e80d93815cf0dcac22bc88053f8f4b2c
 ```
 - اثرانگشت گواهی امضا (Signing certificate SHA-256):
 ```
 082d6ffb6fbd0ba7b7d70d3fb0416ce82b5e0d966e523f04201002fc3902c7d1
 ```
 
-بررسی در کامپیوتر: `sha256sum MiMessages-1.4.apk` (ویندوز: `certutil -hashfile MiMessages-1.4.apk SHA256`)
+بررسی در کامپیوتر: `sha256sum MiMessages-1.5.apk` (ویندوز: `certutil -hashfile MiMessages-1.5.apk SHA256`)
 
 ## نصب
 
@@ -44,7 +44,8 @@
 - پنل + برای گالری، دوربین، مخاطب، موقعیت مکانی و موضوع
 - انتخاب چندتایی با نوار پایین: سنجاق، خوانده‌شده، مسدود، حذف
 - جستجو با برجسته‌سازی، سطل زباله ۳۰ روزه
-- شش رنگ حباب، چهار اندازه فونت، حالت تاریک، رابط فارسی و راست‌چین
+- پوسته‌های رنگی (آبی شیائومی، سبز، بنفش، نارنجی، صورتی، قرمز، فیروزه‌ای، نیلی، طلایی، گرافیتی) با پیش‌نمایش زنده، حالت مشکی AMOLED، چهار اندازه فونت، حالت تاریک، رابط فارسی و راست‌چین
+- رابط ساده و مدرن: گوشه‌های گردتر، کارت‌های تنظیمات، نوار نوشتن شناور، انتقال محو کوتاه
 - بازشدن فوری لیست پیام‌ها
 
 ## محدودیت‌ها
@@ -87,9 +88,9 @@ MIT — آزاد برای استفاده، تغییر و انتشار.
 
 A free, open-source SMS/MMS app for Android that looks and works like Xiaomi Messages (HyperOS / MIUI). Free, no ads, no tracking. Pure Java, Android framework APIs only.
 
-**Download:** [MiMessages-1.4.apk](apk/MiMessages-1.4.apk) or see [Releases](https://github.com/moh3n74/Mi-Messages/releases). On first launch, set it as the default SMS app (required by Android 10+ to send and read SMS).
+**Download:** [MiMessages-1.5.apk](apk/MiMessages-1.5.apk) or see [Releases](https://github.com/moh3n74/Mi-Messages/releases). On first launch, set it as the default SMS app (required by Android 10+ to send and read SMS).
 
-**SHA-256 of `MiMessages-1.4.apk`:** `562fc8736f00a95b12345426c041051fa671610b32e7ca8f2414e33cafa9df5e`  
+**SHA-256 of `MiMessages-1.5.apk`:** `c530f972530ff33791efb56b830f98e6e80d93815cf0dcac22bc88053f8f4b2c`  
 **Signing certificate SHA-256:** `082d6ffb6fbd0ba7b7d70d3fb0416ce82b5e0d966e523f04201002fc3902c7d1`
 
 **Donate:** Gram (TON) `UQBYE02U0KF3KNbu17oltrV4LnUt6yq4H4k1UJP6W8VH3TDo` · Tron (TRX / USDT-TRC20) `TYzxayq1kgNXs3v9tBUd9oHAtX2eAyFCVH`
@@ -171,7 +172,9 @@ No notification is shown for muted conversations or the chat that is open.
 - Fold notification messages, Common phrases
 - Verification code assistant (on/off), delete code after copying, auto-delete codes
 - Blocked messages, numbers and keywords, block ad lines
-- Dark mode (follow system/off/on), bubble colour (blue, green, orange, purple, pink, teal), font size (4 steps)
+- **Theme** (Settings → Theme, or ⋮ → Theme): 10 colour themes (Xiaomi Blue, Green, Purple, Orange, Pink, Red, Teal, Indigo, Gold, Graphite) with a live preview; each recolours the accent, buttons, sent bubbles (text auto white/dark for contrast), badges, switches, links, selection and the notification accent. Plus an **AMOLED black** option for dark mode
+- Dark mode (follow system/light/dark), font size (4 steps)
+- Simple, modern look (v1.5): softer 20dp corners, settings in rounded cards, floating composer with a round send button, theme-tinted avatars, empty states with icons, short fade transitions
 - Delete old messages (never/1 year/30 days), Trash
 
 **Trash**: deleted messages and conversations (pictures included) are kept in the app's own database for 30 days, with Recover and Delete permanently.

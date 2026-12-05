@@ -20,10 +20,10 @@ public class Grouped {
 
     public Grouped(Activity a, String title) {
         this.a = a;
-        Ui.systemBars(a, Ui.bg(a));
+        Ui.systemBars(a, Ui.groupedBg(a));
         root = new LinearLayout(a);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(Ui.bg(a));
+        root.setBackgroundColor(Ui.groupedBg(a));
         bar = new FrameLayout(a);
         ImageView back = new ImageView(a);
         back.setImageDrawable(new Icon(a, Icon.BACK, Ui.label(a), 24));
@@ -39,9 +39,9 @@ public class Grouped {
         body = new LinearLayout(a);
         body.setOrientation(LinearLayout.VERTICAL);
         body.setPadding(0, 0, 0, Ui.dp(a, 32));
-        TextView t = Ui.heavy(a, 28, Ui.label(a));
+        TextView t = Ui.heavy(a, 30, Ui.label(a));
         t.setText(title);
-        t.setPadding(Ui.dp(a, 26), Ui.dp(a, 4), Ui.dp(a, 26), Ui.dp(a, 12));
+        t.setPadding(Ui.dp(a, 24), Ui.dp(a, 4), Ui.dp(a, 24), Ui.dp(a, 8));
         t.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
         body.addView(t, new LinearLayout.LayoutParams(-1, -2));
         sv.addView(body);
@@ -59,22 +59,27 @@ public class Grouped {
         if (header != null) {
             TextView h = Ui.text(a, 13, Ui.secondary(a), false);
             h.setText(header);
-            h.setPadding(Ui.dp(a, 26), Ui.dp(a, 18), Ui.dp(a, 26), Ui.dp(a, 4));
+            h.setPadding(Ui.dp(a, 32), Ui.dp(a, 20), Ui.dp(a, 32), Ui.dp(a, 8));
             h.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
             body.addView(h, new LinearLayout.LayoutParams(-1, -2));
         } else {
-            body.addView(new View(a), new LinearLayout.LayoutParams(-1, Ui.dp(a, 8)));
+            body.addView(new View(a), new LinearLayout.LayoutParams(-1, Ui.dp(a, 12)));
         }
+        // v1.5: each section is a flat rounded card (no dividers, no shadow).
         section = new LinearLayout(a);
         section.setOrientation(LinearLayout.VERTICAL);
-        body.addView(section, new LinearLayout.LayoutParams(-1, -2));
+        section.setBackground(Ui.round(Ui.cell(a), Ui.dp(a, 20)));
+        section.setClipToOutline(true);
+        LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(-1, -2);
+        sl.setMargins(Ui.dp(a, 16), 0, Ui.dp(a, 16), 0);
+        body.addView(section, sl);
         return this;
     }
 
     public void footer(String text) {
         TextView f = Ui.text(a, 13, Ui.secondary(a), false);
         f.setText(text);
-        f.setPadding(Ui.dp(a, 26), Ui.dp(a, 8), Ui.dp(a, 26), Ui.dp(a, 4));
+        f.setPadding(Ui.dp(a, 32), Ui.dp(a, 12), Ui.dp(a, 32), Ui.dp(a, 4));
         f.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
         body.addView(f, new LinearLayout.LayoutParams(-1, -2));
     }
@@ -84,7 +89,7 @@ public class Grouped {
         LinearLayout r = new LinearLayout(a);
         r.setGravity(Gravity.CENTER_VERTICAL);
         r.setMinimumHeight(Ui.dp(a, 60));
-        r.setPadding(Ui.dp(a, 26), Ui.dp(a, 10), Ui.dp(a, 20), Ui.dp(a, 10));
+        r.setPadding(Ui.dp(a, 20), Ui.dp(a, 12), Ui.dp(a, 16), Ui.dp(a, 12));
         section.addView(r, new LinearLayout.LayoutParams(-1, -2));
         return r;
     }
@@ -113,6 +118,7 @@ public class Grouped {
         LinearLayout r = row();
         labels(r, title, sub, Ui.label(a));
         Switch sw = new Switch(a);
+        Ui.tintSwitch(sw);
         sw.setChecked(value);
         sw.setOnCheckedChangeListener(l);
         r.addView(sw);
@@ -152,6 +158,16 @@ public class Grouped {
         r.addView(t, new LinearLayout.LayoutParams(0, -2, 1));
         r.setBackground(Ui.pressable(a, Color.TRANSPARENT, 0));
         r.setOnClickListener(x -> onClick.run());
+        return t;
+    }
+
+    /** Empty-state block (icon above text) shown on the page background, outside any card. iconType 0 = no icon. */
+    public TextView empty(String text, int iconType) {
+        TextView t = Ui.text(a, 15, Ui.secondary(a), false);
+        t.setText(text);
+        if (iconType != 0) Ui.emptyState(t, iconType);
+        else { t.setGravity(Gravity.CENTER); t.setPadding(Ui.dp(a, 32), Ui.dp(a, 48), Ui.dp(a, 32), Ui.dp(a, 48)); }
+        body.addView(t, new LinearLayout.LayoutParams(-1, -2));
         return t;
     }
 

@@ -14,7 +14,7 @@ import android.view.View;
 
 import java.util.List;
 
-/** Circular avatar: contact photo, or a Xiaomi-style coloured circle with the first letter / silhouette. */
+/** Circular avatar: contact photo, or a soft theme-tinted circle with the first letter / silhouette. */
 public class AvatarView extends View {
     private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -34,10 +34,11 @@ public class AvatarView extends View {
 
     public AvatarView(Context c) {
         super(c);
-        text.setColor(Color.WHITE);
+        color = Ui.avatarBg(c);
+        text.setColor(Ui.avatarFg(c));
         text.setTextAlign(Paint.Align.CENTER);
         text.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
-        person.setColor(Color.WHITE);
+        person.setColor(Ui.avatarFg(c));
     }
 
     /** Binds to one or more addresses; loads the contact photo asynchronously. */
@@ -45,7 +46,11 @@ public class AvatarView extends View {
         group = addrs != null && addrs.size() > 1;
         String ini = group ? "" : Util.initials(name);
         initials = ini.isEmpty() ? "" : ini.substring(0, Character.charCount(ini.codePointAt(0)));
-        color = colorFor(addrs == null || addrs.isEmpty() ? name : addrs.get(0));
+        // v1.5: one soft, theme-tinted circle for every contact (calmer list than a rainbow of avatars).
+        color = Ui.avatarBg(getContext());
+        int fg = Ui.avatarFg(getContext());
+        text.setColor(fg);
+        person.setColor(fg);
         final String key = addrs == null || addrs.isEmpty() ? "" : addrs.get(0) + (group ? "#g" : "");
         loadKey = key;
         photo = null;

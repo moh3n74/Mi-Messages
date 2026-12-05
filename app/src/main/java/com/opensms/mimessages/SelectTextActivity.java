@@ -87,7 +87,7 @@ public class SelectTextActivity extends Activity {
     }
 
     private TextView button(String label, boolean primary) {
-        TextView t = Ui.text(this, 16, primary ? 0xFFFFFFFF : Ui.label(this), true);
+        TextView t = Ui.text(this, 16, primary ? Ui.onAccent(this) : Ui.label(this), true);
         t.setText(label);
         t.setGravity(Gravity.CENTER);
         t.setBackground(Ui.pressable(this, primary ? Ui.accent(this) : Ui.fill(this), Ui.dp(this, 24)));

@@ -140,7 +140,7 @@ public class Sheet {
         hasButtons = true;
         buttons.setVisibility(View.VISIBLE);
         int bgc = primary ? (destructive ? Ui.red(a) : Ui.blue(a)) : Ui.fill(a);
-        int fg = primary ? Color.WHITE : (destructive ? Ui.red(a) : Ui.label(a));
+        int fg = primary ? Ui.onColor(bgc) : (destructive ? Ui.red(a) : Ui.label(a));
         TextView b = Ui.pill(a, label, bgc, fg);
         b.setOnClickListener(v -> { d.dismiss(); if (r != null) r.run(); });
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, Ui.dp(a, 48), 1);

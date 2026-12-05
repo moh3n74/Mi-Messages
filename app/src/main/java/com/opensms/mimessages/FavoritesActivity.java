@@ -47,11 +47,7 @@ public class FavoritesActivity extends Activity {
         Grouped g = new Grouped(this, getString(R.string.favorites));
         g.section(null);
         if (items.isEmpty()) {
-            TextView t = Ui.text(this, 15, Ui.secondary(this), false);
-            t.setText(loaded ? R.string.no_favorites : R.string.loading);
-            t.setGravity(Gravity.CENTER);
-            t.setPadding(0, Ui.dp(this, 32), 0, Ui.dp(this, 32));
-            g.custom(t);
+            g.empty(getString(loaded ? R.string.no_favorites : R.string.loading), loaded ? Icon.STAR : 0);
         }
         for (final AppDb.Fav f : items) {
             LinearLayout row = new LinearLayout(this);

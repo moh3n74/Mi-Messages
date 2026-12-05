@@ -74,7 +74,7 @@ public class MainActivity extends Activity {
     private String styleSig;
 
     private String styleSig() {
-        return Ui.dark(this) + "/" + Util.prefs(this).getInt("accent", 0) + "/" + Util.prefs(this).getInt("font", 1);
+        return Ui.styleSig(this);
     }
     private final Runnable loadRunnable = this::load;
     private final Runnable searchRunnable = this::runSearch;
@@ -158,7 +158,7 @@ public class MainActivity extends Activity {
         searchRow.setPadding(Ui.dp(this, 16), Ui.dp(this, 6), Ui.dp(this, 6), Ui.dp(this, 6));
         LinearLayout pill = new LinearLayout(this);
         pill.setGravity(Gravity.CENTER_VERTICAL);
-        pill.setBackground(Ui.round(Ui.fill(this), Ui.dp(this, 20)));
+        pill.setBackground(Ui.round(Ui.fill(this), Ui.dp(this, 22)));
         pill.setPadding(Ui.dp(this, 14), 0, Ui.dp(this, 8), 0);
         ImageView si = new ImageView(this);
         si.setImageDrawable(new Icon(this, Icon.SEARCH, Ui.secondary(this), 18));
@@ -169,6 +169,7 @@ public class MainActivity extends Activity {
         search.setTextColor(Ui.label(this));
         search.setSingleLine(true);
         search.setTextSize(16);
+        search.setHighlightColor(Ui.highlight(this));
         search.setBackground(null);
         search.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
         search.setPadding(Ui.dp(this, 8), Ui.dp(this, 9), Ui.dp(this, 8), Ui.dp(this, 9));
@@ -178,7 +179,7 @@ public class MainActivity extends Activity {
         clear.setScaleType(ImageView.ScaleType.CENTER);
         clear.setOnClickListener(v -> search.setText(""));
         pill.addView(clear, new LinearLayout.LayoutParams(Ui.dp(this, 30), Ui.dp(this, 30)));
-        searchRow.addView(pill, new LinearLayout.LayoutParams(0, Ui.dp(this, 42), 1));
+        searchRow.addView(pill, new LinearLayout.LayoutParams(0, Ui.dp(this, 44), 1));
         TextView cancel = Ui.link(this, getString(R.string.cancel));
         cancel.setOnClickListener(v -> setSearchMode(false));
         searchRow.addView(cancel);
@@ -203,14 +204,14 @@ public class MainActivity extends Activity {
         list.setPadding(0, 0, 0, Ui.dp(this, 96));
         header = new LinearLayout(this);
         header.setOrientation(LinearLayout.VERTICAL);
-        bigTitle = Ui.heavy(this, 32, Ui.label(this));
-        bigTitle.setPadding(Ui.dp(this, 24), Ui.dp(this, 2), Ui.dp(this, 24), Ui.dp(this, 12));
+        bigTitle = Ui.heavy(this, 34, Ui.label(this));
+        bigTitle.setPadding(Ui.dp(this, 24), Ui.dp(this, 4), Ui.dp(this, 24), Ui.dp(this, 14));
         bigTitle.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
         header.addView(bigTitle, new LinearLayout.LayoutParams(-1, -2));
         LinearLayout fs = new LinearLayout(this);
         fs.setGravity(Gravity.CENTER_VERTICAL);
-        fs.setPadding(Ui.dp(this, 14), 0, Ui.dp(this, 14), 0);
-        fs.setBackground(Ui.pressable(this, Ui.fill(this), Ui.dp(this, 20)));
+        fs.setPadding(Ui.dp(this, 16), 0, Ui.dp(this, 16), 0);
+        fs.setBackground(Ui.pressable(this, Ui.fill(this), Ui.dp(this, 22)));
         ImageView fsi = new ImageView(this);
         fsi.setImageDrawable(new Icon(this, Icon.SEARCH, Ui.secondary(this), 18));
         fs.addView(fsi, new LinearLayout.LayoutParams(Ui.dp(this, 20), Ui.dp(this, 20)));
@@ -220,14 +221,14 @@ public class MainActivity extends Activity {
         fs.addView(fst, new LinearLayout.LayoutParams(0, -2, 1));
         fs.setOnClickListener(v -> setSearchMode(true));
         fakeSearch = fs;
-        LinearLayout.LayoutParams fsl = new LinearLayout.LayoutParams(-1, Ui.dp(this, 42));
-        fsl.setMargins(Ui.dp(this, 16), 0, Ui.dp(this, 16), Ui.dp(this, 10));
+        LinearLayout.LayoutParams fsl = new LinearLayout.LayoutParams(-1, Ui.dp(this, 44));
+        fsl.setMargins(Ui.dp(this, 16), 0, Ui.dp(this, 16), Ui.dp(this, 12));
         header.addView(fs, fsl);
-        banner = Ui.text(this, 14, Color.WHITE, true);
+        banner = Ui.text(this, 14, Ui.onAccent(this), true);
         banner.setText(R.string.default_banner);
         banner.setGravity(Gravity.CENTER);
         banner.setPadding(Ui.dp(this, 16), Ui.dp(this, 12), Ui.dp(this, 16), Ui.dp(this, 12));
-        banner.setBackground(Ui.pressable(this, Ui.blue(this), Ui.dp(this, 16)));
+        banner.setBackground(Ui.pressable(this, Ui.blue(this), Ui.dp(this, 20)));
         banner.setOnClickListener(v -> Util.requestDefault(this, REQ_DEFAULT));
         LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(-1, -2);
         blp.setMargins(Ui.dp(this, 16), 0, Ui.dp(this, 16), Ui.dp(this, 10));
@@ -244,7 +245,7 @@ public class MainActivity extends Activity {
         FrameLayout listWrap = new FrameLayout(this);
         listWrap.addView(list, new FrameLayout.LayoutParams(-1, -1));
         empty = Ui.text(this, 15, Ui.secondary(this), false);
-        empty.setGravity(Gravity.CENTER);
+        Ui.emptyState(empty, Icon.BUBBLE);
         empty.setVisibility(View.GONE);
         FrameLayout.LayoutParams elp = new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER);
         listWrap.addView(empty, elp);
@@ -260,10 +261,10 @@ public class MainActivity extends Activity {
 
         // ---- floating compose button
         fab = new ImageView(this);
-        fab.setImageDrawable(new Icon(this, Icon.PLUS, Color.WHITE, 26));
+        fab.setImageDrawable(new Icon(this, Icon.PLUS, Ui.onAccent(this), 26));
         fab.setScaleType(ImageView.ScaleType.CENTER);
         fab.setBackground(Ui.pressable(this, Ui.blue(this), Ui.dp(this, 30)));
-        fab.setElevation(Ui.dp(this, 6));
+        fab.setElevation(Ui.dp(this, 3));
         fab.setContentDescription(getString(R.string.new_message));
         fab.setOnClickListener(v -> startActivity(new Intent(this, ChatActivity.class)));
         FrameLayout.LayoutParams flp = new FrameLayout.LayoutParams(Ui.dp(this, 60), Ui.dp(this, 60), Gravity.BOTTOM | Gravity.END);
@@ -544,6 +545,7 @@ public class MainActivity extends Activity {
         s.item(getString(R.string.spam), Icon.BLOCK, false, () -> { folderMode = false; spamMode = true; updateChrome(); rebuild(); list.setSelection(0); });
         s.item(getString(R.string.blocked_messages), Icon.SHIELD, false, () -> startActivity(new Intent(this, BlockedActivity.class)));
         s.item(getString(R.string.trash), Icon.TRASH, false, () -> startActivity(new Intent(this, RecentlyDeletedActivity.class)));
+        s.item(getString(R.string.theme), Icon.PALETTE, false, () -> startActivity(new Intent(this, ThemeActivity.class)));
         s.item(getString(R.string.settings), Icon.GEAR, false, () -> startActivity(new Intent(this, SettingsActivity.class)));
         s.show();
     }
@@ -793,18 +795,18 @@ public class MainActivity extends Activity {
             super(MainActivity.this);
             Context c = getContext();
             setGravity(Gravity.CENTER_VERTICAL);
-            setPadding(Ui.dp(c, 20), Ui.dp(c, 12), Ui.dp(c, 20), Ui.dp(c, 12));
+            setPadding(Ui.dp(c, 20), Ui.dp(c, 14), Ui.dp(c, 20), Ui.dp(c, 14));
             avatarWrap = new FrameLayout(c);
             avatar = new AvatarView(c);
             avatarWrap.addView(avatar, new FrameLayout.LayoutParams(-1, -1));
             folderIcon = new ImageView(c);
-            folderIcon.setImageDrawable(new Icon(c, Icon.BELL, Color.WHITE, 24));
+            folderIcon.setImageDrawable(new Icon(c, Icon.BELL, Ui.avatarFg(c), 22));
             folderIcon.setScaleType(ImageView.ScaleType.CENTER);
-            folderIcon.setBackground(Ui.circle(Ui.blue(c)));
+            folderIcon.setBackground(Ui.circle(Ui.avatarBg(c)));
             avatarWrap.addView(folderIcon, new FrameLayout.LayoutParams(-1, -1));
-            int as = Ui.dp(c, 48);
+            int as = Ui.dp(c, 50);
             LayoutParams alp = new LayoutParams(as, as);
-            alp.setMarginEnd(Ui.dp(c, 14));
+            alp.setMarginEnd(Ui.dp(c, 16));
             addView(avatarWrap, alp);
 
             LinearLayout col = new LinearLayout(c);
@@ -831,14 +833,15 @@ public class MainActivity extends Activity {
             snippet = Ui.text(c, 14 * Ui.fontScale(c), Ui.secondary(c), false);
             Ui.ellipsize(snippet, 2);
             snippet.setTextAlignment(TEXT_ALIGNMENT_VIEW_START);
-            snippet.setPadding(0, Ui.dp(c, 3), 0, 0);
+            snippet.setPadding(0, Ui.dp(c, 4), 0, 0);
+            snippet.setLineSpacing(0, 1.05f);
             l2.addView(snippet, new LayoutParams(0, -2, 1));
             pinIcon = new ImageView(c);
             pinIcon.setImageDrawable(new Icon(c, Icon.PIN, Ui.secondary(c), 14));
             LayoutParams plp = new LayoutParams(Ui.dp(c, 16), Ui.dp(c, 16));
             plp.setMarginStart(Ui.dp(c, 6));
             l2.addView(pinIcon, plp);
-            badge = Ui.text(c, 11, Color.WHITE, true);
+            badge = Ui.text(c, 11, Ui.onAccent(c), true);
             badge.setGravity(Gravity.CENTER);
             badge.setMinWidth(Ui.dp(c, 20));
             badge.setPadding(Ui.dp(c, 6), Ui.dp(c, 1), Ui.dp(c, 6), Ui.dp(c, 1));
@@ -885,8 +888,8 @@ public class MainActivity extends Activity {
             Context c = getContext();
             int[] u = new int[1];
             Repo.Conv latest = folderSummary(u, spam);
-            folderIcon.setImageDrawable(new Icon(c, spam ? Icon.BLOCK : Icon.BELL, Color.WHITE, 24));
-            folderIcon.setBackground(Ui.circle(spam ? Ui.red(c) : Ui.blue(c)));
+            folderIcon.setImageDrawable(new Icon(c, spam ? Icon.BLOCK : Icon.BELL, spam ? Ui.red(c) : Ui.avatarFg(c), 22));
+            folderIcon.setBackground(Ui.circle(spam ? Ui.blend(Ui.cell(c), Ui.red(c), Ui.dark(c) ? 0.26f : 0.14f) : Ui.avatarBg(c)));
             folderIcon.setVisibility(VISIBLE);
             avatar.setVisibility(INVISIBLE);
             name.setText(spam ? R.string.spam : R.string.notifications_folder);
@@ -895,6 +898,8 @@ public class MainActivity extends Activity {
             pinIcon.setVisibility(GONE);
             check.setVisibility(GONE);
             date.setText(latest == null ? "" : Util.shortDate(c, latest.date));
+            date.setTextColor(u[0] > 0 ? Ui.blue(c) : Ui.secondary(c));
+            snippet.setTextColor(Ui.secondary(c));
             if (latest != null) {
                 SpannableStringBuilder sb = new SpannableStringBuilder();
                 sb.append(latest.name).append(": ");
@@ -904,6 +909,8 @@ public class MainActivity extends Activity {
             } else snippet.setText("");
             badge.setVisibility(u[0] > 0 ? VISIBLE : GONE);
             badge.setText(Ui.count(u[0]));
+            badge.setBackground(Ui.round(Ui.blue(c), Ui.dp(c, 10)));
+            badge.setTextColor(Ui.onAccent(c));
             decorate(false);
         }
 
@@ -919,6 +926,9 @@ public class MainActivity extends Activity {
             name.setTypeface(Typeface.create("sans-serif-medium", t.unread ? Typeface.BOLD : Typeface.NORMAL));
             muteIcon.setVisibility(t.muted ? VISIBLE : GONE);
             date.setText(Util.shortDate(c, t.date));
+            boolean hot = t.unreadCount > 0 && !t.muted && !selectMode;
+            date.setTextColor(hot ? Ui.blue(c) : Ui.secondary(c));
+            snippet.setTextColor(t.unread ? Ui.blend(Ui.bg(c), Ui.label(c), 0.72f) : Ui.secondary(c));
             if (t.draft != null) {
                 String dl = getString(R.string.draft_prefix);
                 SpannableString s = new SpannableString(dl + " " + t.draft.replace('\n', ' '));
@@ -935,12 +945,14 @@ public class MainActivity extends Activity {
                 GradientDrawable g = Ui.circle(sel ? Ui.blue(c) : Color.TRANSPARENT);
                 if (!sel) g.setStroke(Ui.dp(c, 1.5f), Ui.tertiary(c));
                 check.setBackground(g);
-                check.setImageDrawable(sel ? new Icon(c, Icon.CHECK, Color.WHITE, 14) : null);
+                check.setImageDrawable(sel ? new Icon(c, Icon.CHECK, Ui.onAccent(c), 14) : null);
             } else {
                 check.setVisibility(GONE);
                 badge.setVisibility(t.unreadCount > 0 ? VISIBLE : GONE);
                 badge.setText(Ui.count(t.unreadCount));
-                badge.setBackground(Ui.round(t.muted ? Ui.tertiary(c) : Ui.blue(c), Ui.dp(c, 10)));
+                int bc = t.muted ? Ui.tertiary(c) : Ui.blue(c);
+                badge.setBackground(Ui.round(bc, Ui.dp(c, 10)));
+                badge.setTextColor(Ui.onColor(bc));
             }
             decorate(t.pinned && !folderMode && !searchMode);
         }

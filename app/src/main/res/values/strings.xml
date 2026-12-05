@@ -198,6 +198,36 @@
     <string name="color_purple">Purple</string>
     <string name="color_pink">Pink</string>
     <string name="color_teal">Teal</string>
+    <string name="color_red">Red</string>
+    <string name="color_indigo">Indigo</string>
+    <string name="color_gold">Gold</string>
+    <string name="color_graphite">Graphite</string>
+    <string name="color_xiaomi_blue">Xiaomi Blue</string>
+    <string name="theme">Theme</string>
+    <string name="theme_colors">Colors</string>
+    <string name="theme_mode">Light / dark</string>
+    <string name="amoled">AMOLED black</string>
+    <string name="amoled_sub">Pure black surfaces in dark mode. Saves battery on OLED screens.</string>
+    <string name="theme_preview">Preview</string>
+    <string name="preview_in">Hi! Did you see the new colors?</string>
+    <string name="preview_out">Yes, they look great</string>
+    <string name="preview_name">Sara</string>
+    <string name="theme_applied">Theme applied</string>
+    <string name="mode_light">Light</string>
+    <string name="mode_dark">Dark</string>
+    <string name="select_all">Select all</string>
+    <string name="copy_selected">Copy selection</string>
+    <string name="copy_part">Copy part of text</string>
+    <string name="select_text_hint">Touch and hold a word, then drag the handles to choose the part you want.</string>
+    <string name="spam">Spam</string>
+    <string name="no_spam">No spam</string>
+    <string name="not_spam">Not spam</string>
+    <string name="report_spam">Move to Spam</string>
+    <string name="moved_to_spam">Moved to Spam</string>
+    <string name="spam_filter">Detect spam automatically</string>
+    <string name="spam_filter_sub">Ads from unknown senders go to Spam, checked on this phone only</string>
+    <string name="notif_spam">Notify for spam</string>
+    <string name="notif_spam_sub">Show notifications for messages that land in Spam</string>
     <string name="font_size">Font size</string>
     <string name="font_small">Small</string>
     <string name="font_normal">Standard</string>
@@ -268,17 +298,4 @@
         <item>Please call me when you can.</item>
         <item>I\'m in a meeting.</item>
     </string-array>
-    <string name="select_all">Select all</string>
-    <string name="copy_selected">Copy selection</string>
-    <string name="copy_part">Copy part of text</string>
-    <string name="select_text_hint">Touch and hold a word, then drag the handles to choose the part you want.</string>
-    <string name="spam">Spam</string>
-    <string name="no_spam">No spam</string>
-    <string name="not_spam">Not spam</string>
-    <string name="report_spam">Move to Spam</string>
-    <string name="moved_to_spam">Moved to Spam</string>
-    <string name="spam_filter">Detect spam automatically</string>
-    <string name="spam_filter_sub">Ads from unknown senders go to Spam, checked on this phone only</string>
-    <string name="notif_spam">Notify for spam</string>
-    <string name="notif_spam_sub">Show notifications for messages that land in Spam</string>
 </resources>

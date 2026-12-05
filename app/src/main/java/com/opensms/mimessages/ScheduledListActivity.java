@@ -45,11 +45,7 @@ public class ScheduledListActivity extends Activity {
         Grouped g = new Grouped(this, getString(R.string.scheduled_messages));
         g.section(null);
         if (items.isEmpty()) {
-            TextView t = Ui.text(this, 15, Ui.secondary(this), false);
-            t.setText(loaded ? R.string.no_scheduled : R.string.loading);
-            t.setGravity(Gravity.CENTER);
-            t.setPadding(0, Ui.dp(this, 32), 0, Ui.dp(this, 32));
-            g.custom(t);
+            g.empty(getString(loaded ? R.string.no_scheduled : R.string.loading), loaded ? Icon.CLOCK : 0);
         }
         for (final AppDb.Scheduled s : items) {
             final List<String> addrs = Util.splitAddrs(s.recipients);

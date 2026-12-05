@@ -58,7 +58,7 @@ public class WelcomeActivity extends Activity {
         root.addView(new android.view.View(this), sp);
         root.addView(sub);
 
-        TextView btn = Ui.pill(this, getString(R.string.set_default), Ui.blue(this), Color.WHITE);
+        TextView btn = Ui.pill(this, getString(R.string.set_default), Ui.blue(this), Ui.onAccent(this));
         btn.setOnClickListener(v -> {
             if (Util.isDefault(this)) askPermissions();
             else Util.requestDefault(this, REQ_DEFAULT);
